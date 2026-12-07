@@ -7,8 +7,8 @@
 ## Prérequis
 - PHP 7.x
 - MySQL
-- Apache (XAMPP/WAMP/MAMP)
-- FlightPHP installé (recommandé via Composer)
+- Apache (XAMPP/WAMP/MAMP) 
+- FlightPHP installé  (recommandé via Composer)
 
 ## Installation Flight (option Composer)
 1) Ouvrir un terminal dans le dossier du projet

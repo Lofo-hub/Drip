@@ -7,9 +7,9 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) |RAKOTOARIMALALA Lofoniaina |
+| Membre 1 (nom, prénom) | Lofo-hub |
 | ETU 1 (numéro étudiant du membre 1) | 4071 |
-| Membre 2 (nom, prénom) | ANDRIANTSARAFARA Ny Vahatra Lucas |
+| Membre 2 (nom, prénom) | Vahatra667 |
 | ETU 2 (numéro étudiant du membre 2) | 4376 |
 | Contexte choisi (gargote, papeterie, autre) | Gestion de vente de maillot |
 | Nom du projet | Drip |
@@ -23,8 +23,8 @@
 
 | # | Étape | Statut | Date de fin |    
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire |  |
-| 2 | Environnement installé | À faire | … |
+| 1 | Organisation du binôme | À faire | En cours|
+| 2 | Environnement installé | À faire | Terminé |
 | 3 | Premier « Hello » avec Flight | À faire | … |
 | 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
 | 5 | Modèle de données et base SQLite | À faire | … |
@@ -37,9 +37,9 @@
 
 ## Étape 1 : Organisation du binôme
 
-- [ ] Contexte et nom du projet choisis
-- [ ] Dépôt Git partagé créé, les deux membres y ont accès
-- [ ] `.gitignore` en place (au minimum `vendor/`)
+- [ x ] Contexte et nom du projet choisis
+- [x] Dépôt Git partagé créé, les deux membres y ont accès
+- [ x ] `.gitignore` en place (au minimum `vendor/`)
 - [ ] Règles de travail écrites (branches, messages de commit)
 
 **Répartition du travail pour cette étape :** …
