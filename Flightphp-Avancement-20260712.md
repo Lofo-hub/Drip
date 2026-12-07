@@ -40,11 +40,11 @@
 - [ x ] Contexte et nom du projet choisis
 - [x] Dépôt Git partagé créé, les deux membres y ont accès
 - [ x ] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites  (branches, messages de commit)
+- [x] Règles de travail écrites  (branches, messages de commit)
 
 **Répartition du travail pour cette étape :** …
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées  :** …
 
 ---
 
@@ -61,8 +61,8 @@
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
+- [x] FlightPHP installé
+- [x] Une première route répond dans le navigateur
 - [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
 - [ ] Le rôle de chaque dossier ou fichier principal est compris
 

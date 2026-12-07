@@ -6,3 +6,6 @@
 - **Commits :** format `type: message court`
 - **Revue et fusion :** personne ne pousse directement sur `main`. Toute fusion passe par une branche et une relecture croisée du binôme.
 - **Base de données :** le fichier `database/boutique.db` est ignoré par Git ; chacun initialise sa base locale à partir de `database/schema.sql` et `php database/init.php --seed`.
+=======
+- **Base de données :** le fichier `database/boutique.db` est ignoré par Git ; chacun initialise sa base locale à partir de  `database/schema.sql` et `database/seed.sql`.
+>>>>>>> 9323327ff6b0918c249fa345312286cf80fcd452
