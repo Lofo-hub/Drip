@@ -40,7 +40,7 @@
 - [ x ] Contexte et nom du projet choisis
 - [x] Dépôt Git partagé créé, les deux membres y ont accès
 - [ x ] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites (branches, messages de commit)
+- [ ] Règles de travail écrites  (branches, messages de commit)
 
 **Répartition du travail pour cette étape :** …
 
