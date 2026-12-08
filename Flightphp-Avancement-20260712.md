@@ -82,7 +82,15 @@
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Voir les produits | oui | oui | oui | oui |
+| S'inscrire / se connecter   | oui  | -  | -  | -  |
+| CRU  clients                            | non     | oui   | oui   | oui   |
+| Delete clients                                        | non        | non      | oui      | oui      |
+| Commandes : voir toutes, changer le statut, annuler	                                                      | non           | non         | oui         | oui         |
+| Produits et catégories : créer, modifier, supprimer                                                                                                                                                                                                                                                                                 | non           | non         | oui         | oui         |
+| Tableau de bord	                                                                                                                                                                                                                                                                                                                                                | non           | non         | oui         | oui         |
+| Gérer les comptes et les rôles	                                                                                                                                                                                                                                                                                                                                                                           | non           | non         | non         | oui         |
+| Profil (le sien)	                                                                                                                                                                                                                                                                                                                                                                                                                 | non           | oui         | oui         | oui         |
 
 **Pistes de recherche traitées :**
 
