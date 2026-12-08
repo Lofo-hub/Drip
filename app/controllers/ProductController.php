@@ -11,7 +11,7 @@ class ProductController
 
     private static function emptyErrors(): array
     {
-        return ['nom' => '', 'equipe' => '', 'saison' => '', 'category_id' => '', 'prix' => '', 'stock' => ''];
+        return ['nom' => '', 'equipe' => '', 'saison' => '', 'category_id' => '', 'prix' => '', 'stock' => '', 'image' => ''];
     }
 
     private static function emptyValues(): array
@@ -122,8 +122,14 @@ class ProductController
             return;
         }
 
-        $repo = self::repo();
+                $repo = self::repo();
         $res = self::validateProduct(Flight::request()->data->getData(), $repo);
+
+        $img = ImageUploader::check($_FILES['image'] ?? null);
+        if ($img['error'] !== '') {
+            $res['ok'] = false;
+            $res['errors']['image'] = $img['error'];
+        }
 
         if (!$res['ok']) {
             render_page('products/form', 'Nouveau produit', [
@@ -135,6 +141,9 @@ class ProductController
         }
 
         $newId = $repo->create($res['values']);
+        if ($img['status'] === 'ok') {
+            $repo->setImage($newId, ImageUploader::save($img));
+        }
         flash('success', 'Le produit a été créé.');
         Flight::redirect(base_url('/products/' . $newId));
     }
@@ -170,8 +179,14 @@ class ProductController
         $product = self::findOr404($id);
         if ($product === null) return;
 
-        $repo = self::repo();
+                $repo = self::repo();
         $res = self::validateProduct(Flight::request()->data->getData(), $repo);
+
+        $img = ImageUploader::check($_FILES['image'] ?? null);
+        if ($img['error'] !== '') {
+            $res['ok'] = false;
+            $res['errors']['image'] = $img['error'];
+        }
 
         if (!$res['ok']) {
             render_page('products/form', 'Modifier un produit', [
@@ -183,6 +198,16 @@ class ProductController
         }
 
         $repo->update((int)$id, $res['values']);
+
+        if ($img['status'] === 'ok') {
+            $newName = ImageUploader::save($img);
+            $repo->setImage((int)$id, $newName);
+            ImageUploader::delete($product['image'] ?? null);   // supprime l'ancienne image
+        } elseif (!empty(Flight::request()->data->remove_image)) {
+            $repo->setImage((int)$id, null);
+            ImageUploader::delete($product['image'] ?? null);
+        }
+
         flash('success', 'Le produit a été modifié.');
         Flight::redirect(base_url('/products/' . (int)$id));
     }
