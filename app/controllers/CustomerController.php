@@ -1,9 +1,4 @@
-
-
-
-
 <?php
-
 class CustomerController
 {
     private const PER_PAGE = 10;

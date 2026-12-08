@@ -15,7 +15,9 @@
 
   <p>
     <a href="<?= e(base_url('/customers/' . (int) $customer['id'] . '/edit')) ?>">Modifier</a> |
+    <?php if (Auth::can(Auth::MANAGER)): ?>
     <a href="<?= e(base_url('/customers/' . (int) $customer['id'] . '/delete')) ?>">Supprimer</a> |
+    <?php endif; ?>
     <a href="<?= e(base_url('/customers')) ?>">Retour à la liste</a>
   </p>
 

@@ -1,3 +1,4 @@
+<?php $authUser = Auth::user(); ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -27,16 +28,28 @@
 <header class="site-header">
   <div class="container">
     <nav class="site-nav" aria-label="Navigation principale">
-      <a href="<?= e(base_url('/')) ?>">Accueil</a>
-      <a href="<?= e(base_url('/#catalogue')) ?>">Catalogue</a>
-      <a href="<?= e(base_url('/customers')) ?>">Clients</a>
+    <a href="<?= e(base_url('/')) ?>">Accueil</a>
+    <a href="<?= e(base_url('/#catalogue')) ?>">Catalogue</a>
+    <?php if (Auth::can(Auth::EMPLOYEE)): ?>
+        <a href="<?= e(base_url('/customers')) ?>">Clients</a>
+    <?php endif; ?>
     </nav>
 
     <a class="brand" href="<?= e(base_url('/')) ?>" aria-label="Drip, accueil">DRIP</a>
 
     <div class="site-actions">
-      <?php /* Étape 7 : afficher ici Connexion / Inscription ou le nom + Déconnexion (POST + csrf_field) */ ?>
+    <?php if ($authUser): ?>
+        <span class="user-chip"><?= e($authUser['prenom']) ?> · <?= e($authUser['role']) ?></span>
+        <form method="post" action="<?= e(base_url('/logout')) ?>" class="inline-form">
+        <?= csrf_field() ?>
+        <button type="submit" class="link-btn">Déconnexion</button>
+        </form>
+    <?php else: ?>
+        <a href="<?= e(base_url('/login')) ?>">Connexion</a>
+        <a href="<?= e(base_url('/register')) ?>">Inscription</a>
+    <?php endif; ?>
     </div>
+    
   </div>
 </header>
 
@@ -44,7 +57,7 @@
   <div class="container flash-zone">
     <?php foreach ($flashes as $f): ?>
       <div class="alert alert-<?= e($f['type']) ?>" role="alert">
-        <strong><?= $f['type'] === 'success' ? 'Succès :' : 'Erreur :' ?></strong> <?= e($f['message']) ?>
+        <strong><?= $f['type'] === 'success' ? 'Succès :' : ($f['type'] === 'warning' ? 'Attention :' : 'Erreur :') ?></strong>
       </div>
     <?php endforeach; ?>
   </div>

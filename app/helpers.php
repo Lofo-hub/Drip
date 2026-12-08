@@ -51,11 +51,10 @@ function csrf_check(): bool
     return hash_equals($_SESSION['csrf'] ?? '', $token);
 }
 
-// Affiche une vue à l'intérieur du layout
-function render_page(string $tpl, string $title, array $data = []): void
+function render_page(string $tpl, string $title, array $data = [], bool $full = false): void
 {
     Flight::render($tpl, $data, 'body');
-    Flight::render('layout', ['title' => $title]);
+    Flight::render('layout', ['title' => $title, 'full' => $full]);
 }
 
 function render_error(int $code, string $message): void

@@ -65,7 +65,9 @@ $th = function (string $col, string $label) use ($sort, $dir, $link): string {
             <td>
               <a class="btn btn-sm btn-outline-primary" href="<?= e(base_url('/customers/' . (int) $c['id'])) ?>">Voir</a>
               <a class="btn btn-sm btn-outline-secondary" href="<?= e(base_url('/customers/' . (int) $c['id'] . '/edit')) ?>">Modifier</a>
+              <?php if (Auth::can(Auth::MANAGER)): ?>
               <a class="btn btn-sm btn-outline-danger" href="<?= e(base_url('/customers/' . (int) $c['id'] . '/delete')) ?>">Supprimer</a>
+              <?php endif; ?>
             </td>
           </tr>
         <?php endforeach; ?>
