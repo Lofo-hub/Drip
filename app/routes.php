@@ -24,10 +24,9 @@ Flight::route('POST /api/validate/register', ['AuthController', 'validateRegiste
 Flight::route('GET /customers', ['CustomerController', 'index']);
 Flight::route('GET /customers/create', ['CustomerController', 'createForm']);
 Flight::route('POST /customers', ['CustomerController', 'store']);
-Flight::route('GET /customers/@id', ['CustomerController', 'show']);
-Flight::route('GET /customers/@id/edit', ['CustomerController', 'editForm']);
-Flight::route('POST /customers/@id', ['CustomerController', 'update']);
-Flight::route('GET /customers/@id/delete', ['CustomerController', 'deleteConfirm']);
-Flight::route('POST /customers/@id/delete', ['CustomerController', 'destroy']);
-
+Flight::route('GET /customers/@id:[0-9]+', ['CustomerController', 'show']);
+Flight::route('GET /customers/@id:[0-9]+/edit', ['CustomerController', 'editForm']);
+Flight::route('POST /customers/@id:[0-9]+', ['CustomerController', 'update']);
+Flight::route('GET /customers/@id:[0-9]+/delete', ['CustomerController', 'deleteConfirm']);
+Flight::route('POST /customers/@id:[0-9]+/delete', ['CustomerController', 'destroy']);
 

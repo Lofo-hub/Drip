@@ -143,11 +143,14 @@ class CustomerRepository
     public function getOrdersByCustomer(int $customerId): array
     {
         $st = $this->pdo->prepare("
-            SELECT o.id, o.statut, o.total, o.created_at,
-                   u.prenom AS user_prenom, u.nom AS user_nom
+           SELECT o.id, o.statut, o.total, o.created_at,
+                u.prenom AS user_prenom, u.nom AS user_nom,
+                COALESCE(SUM(ol.quantite), 0) AS total_articles
             FROM orders o
             JOIN users u ON u.id = o.user_id
+            LEFT JOIN order_lines ol ON ol.order_id = o.id
             WHERE o.customer_id = :customer_id
+            GROUP BY o.id, o.statut, o.total, o.created_at, u.prenom, u.nom
             ORDER BY o.created_at DESC, o.id DESC
         ");
         $st->execute([':customer_id' => $customerId]);
