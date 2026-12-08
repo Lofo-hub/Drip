@@ -62,3 +62,8 @@ function render_error(int $code, string $message): void
     http_response_code($code);
     render_page('errors/error', 'Erreur ' . $code, ['code' => $code, 'message' => $message]);
 }
+
+function product_image_url(?string $name): ?string
+{
+    return ($name !== null && $name !== '') ? base_url('/uploads/products/' . rawurlencode($name)) : null;
+}

@@ -14,6 +14,12 @@
     <?php endif; ?>
   </div>
   <div class="card-body">
+    <?php $img = product_image_url($product['image'] ?? null); ?>
+<?php if ($img): ?>
+  <img class="product-photo mb-3" src="<?= e($img) ?>" alt="Maillot <?= e($product['equipe'] . ' ' . $product['nom']) ?>">
+<?php else: ?>
+  <p class="text-muted">Aucune image pour ce produit.</p>
+<?php endif; ?>
     <dl class="row mb-0">
       <dt class="col-sm-3">Catégorie</dt><dd class="col-sm-9"><?= e($product['categorie']) ?></dd>
       <dt class="col-sm-3">Saison</dt><dd class="col-sm-9"><?= e($product['saison']) ?></dd>

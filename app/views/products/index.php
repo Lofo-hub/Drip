@@ -33,6 +33,14 @@ $link = function (int $p): string {
       <tbody>
         <?php foreach ($products as $p): ?>
           <tr>
+            <td>
+  <?php $img = product_image_url($p['image'] ?? null); ?>
+  <?php if ($img): ?>
+    <img class="product-thumb" src="<?= e($img) ?>" alt="Maillot <?= e($p['equipe'] . ' ' . $p['nom']) ?>" loading="lazy">
+  <?php else: ?>
+    <span class="product-thumb product-thumb--empty" role="img" aria-label="Pas d'image">–</span>
+  <?php endif; ?>
+</td>
             <td><?= e($p['equipe']) ?></td>
             <td><?= e($p['nom']) ?></td>
             <td><?= e($p['saison']) ?></td>

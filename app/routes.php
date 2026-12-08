@@ -10,6 +10,7 @@ require_once __DIR__ . '/repositories/CustomerRepository.php';
 require_once __DIR__ . '/services/Auth.php';
 require_once __DIR__ . '/controllers/ProductController.php';
 require_once __DIR__ . '/repositories/ProductRepository.php';
+require_once __DIR__ . '/services/ImageUploader.php';
 
 Flight::route('GET /login',   ['AuthController', 'showLogin']);
 Flight::route('POST /login',  ['AuthController', 'postLogin']);

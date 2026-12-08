@@ -364,6 +364,17 @@ h1.h3, .h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; f
 }
 @media print { .site-header, .site-footer, .announce, .btn, .pagination, body { background: #fff; color: #000; } }
 
+.product-thumb {
+  width: 56px; height: 56px; object-fit: cover;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #2a2a2a;
+}
+.product-thumb--empty { color: #888; font-size: .75rem; }
+.product-photo {
+  display: block; width: 100%; max-width: 420px;
+  aspect-ratio: 1 / 1; object-fit: cover;
+}
+
 /* ---- Version sans animation : états fixes ---- */
 .marquee { overflow: hidden; }
 .marquee-track { transform: none; }
