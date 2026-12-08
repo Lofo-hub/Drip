@@ -189,8 +189,8 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 07/12/2026 | 5h | etape1 a etape4 | etape5 a etape 6 | … |
-| 08/12/2026           | 4h   | etape 5 a etape 8                | Partie 2                 |   |
+| 07/12/2026 | 5h | etape1 a etape4 | etape5 a etape 6 | choix SQLite, config routes |
+| 08/12/2026 | 4h | etape 5 a etape 8 | Partie 2 | conflit Git README, vue 404 manquante |
 
 ---
 
@@ -198,17 +198,17 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | … |
-| Membre 2 | … |
+| Membre 1 | Base SQLite (`schema.sql`, `seed.sql`), CRUD clients et README |
+| Membre 2 | Authentification, rôles/droits, layout, suivi binôme et relecture |
 
 ---
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** Base SQLite fonctionnelle, CRUD clients complet avec  suppression logique.
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** Adaptation MySQL vers SQLite (`PRAGMA foreign_keys`), conflits Git, routes et vues 404.recherche/tri/pagination,
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Routage Flight (`GET`/`POST`), validation serveur 
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** Validation des droits par rôle, intégration `Validator` et périmètre Partie 2.
