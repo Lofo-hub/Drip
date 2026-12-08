@@ -2,9 +2,31 @@
 
 class CustomerController
 {
+    private const PER_PAGE = 10;
+
     private static function repo(): CustomerRepository
     {
         return new CustomerRepository(Flight::db());
+    }
+
+    private static function emptyErrors(): array
+    {
+        return ['nom' => '', 'prenom' => '', 'email' => '', 'telephone' => '', 'adresse' => ''];
+    }
+
+    // Retourne le client, ou affiche un 404 et retourne null
+    private static function findOr404(string $id): ?array
+    {
+        if (!ctype_digit($id)) {
+            Flight::notFound();
+            return null;
+        }
+        $customer = self::repo()->findActiveById((int)$id);
+        if ($customer === null) {
+            Flight::notFound();
+            return null;
+        }
+        return $customer;
     }
 
     private static function validateCustomer(array $input, CustomerRepository $repo, ?int $ignoreId = null): array
@@ -16,14 +38,7 @@ class CustomerController
             'telephone' => trim((string)($input['telephone'] ?? '')),
             'adresse' => trim((string)($input['adresse'] ?? '')),
         ];
-
-        $errors = [
-            'nom' => '',
-            'prenom' => '',
-            'email' => '',
-            'telephone' => '',
-            'adresse' => '',
-        ];
+        $errors = self::emptyErrors();
 
         if ($values['nom'] === '') {
             $errors['nom'] = 'Le nom est obligatoire.';
@@ -45,18 +60,18 @@ class CustomerController
             }
         }
 
-        if ($values['telephone'] === '') {
+        $tel = $values['telephone'];
+        if ($tel === '') {
             $errors['telephone'] = 'Le téléphone est obligatoire.';
-        } elseif (mb_strlen($values['telephone']) > 20) {
-            $errors['telephone'] = '20 caractères maximum.';
+        } elseif (mb_strlen($tel) < 8 || mb_strlen($tel) > 20 || !preg_match('/^\+?[0-9 ]+$/', $tel)) {
+            $errors['telephone'] = 'Téléphone invalide (8 à 20 caractères : chiffres, espaces, « + » au début).';
         }
 
         if (mb_strlen($values['adresse']) > 255) {
             $errors['adresse'] = '255 caractères maximum.';
         }
 
-        $ok = count(array_filter($errors)) === 0;
-        return ['ok' => $ok, 'values' => $values, 'errors' => $errors];
+        return ['ok' => count(array_filter($errors)) === 0, 'values' => $values, 'errors' => $errors];
     }
 
     public static function index(): void
@@ -66,65 +81,50 @@ class CustomerController
         $sort = (string)($req->query->sort ?? 'id');
         $dir = (string)($req->query->dir ?? 'DESC');
         $page = max(1, (int)($req->query->page ?? 1));
-        $perPage = 10;
 
         $repo = self::repo();
         $total = $repo->countActive($q);
-        $totalPages = max(1, (int)ceil($total / $perPage));
+        $totalPages = max(1, (int)ceil($total / self::PER_PAGE));
         $page = min($page, $totalPages);
-        $offset = ($page - 1) * $perPage;
 
-        $customers = $repo->paginateActive($perPage, $offset, $q, $sort, $dir);
+        $customers = $repo->paginateActive(self::PER_PAGE, ($page - 1) * self::PER_PAGE, $q, $sort, $dir);
 
-        Flight::render('customers/index', [
-            'customers' => $customers,
-            'q' => $q,
-            'sort' => $sort,
-            'dir' => $dir,
-            'page' => $page,
-            'totalPages' => $totalPages,
-            'total' => $total,
-        ]);
+        render_page('customers/index', 'Clients', compact('customers', 'q', 'sort', 'dir', 'page', 'totalPages', 'total'));
     }
 
     public static function show(string $id): void
     {
-        if (!ctype_digit($id)) {
-            Flight::notFound();
-            return;
-        }
-        $repo = self::repo();
-        $customer = $repo->findActiveById((int)$id);
-        if ($customer === null) {
-            Flight::notFound();
-            return;
-        }
+        $customer = self::findOr404($id);
+        if ($customer === null) return;
 
-        $orders = $repo->getOrdersByCustomer((int)$id);
-        Flight::render('customers/show', [
+        render_page('customers/show', 'Client #' . $customer['id'], [
             'customer' => $customer,
-            'orders' => $orders,
+            'orders' => self::repo()->getOrdersByCustomer((int)$id),
         ]);
     }
 
     public static function createForm(): void
     {
-        Flight::render('customers/form', [
+        render_page('customers/form', 'Nouveau client', [
             'mode' => 'create',
             'customer' => null,
             'values' => ['nom' => '', 'prenom' => '', 'email' => '', 'telephone' => '', 'adresse' => ''],
-            'errors' => ['nom' => '', 'prenom' => '', 'email' => '', 'telephone' => '', 'adresse' => ''],
+            'errors' => self::emptyErrors(),
         ]);
     }
 
     public static function store(): void
     {
+        if (!csrf_check()) {
+            render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
+            return;
+        }
+
         $repo = self::repo();
-        $data = (array)Flight::request()->data;
-        $res = self::validateCustomer($data, $repo);
+        $res = self::validateCustomer(Flight::request()->data->getData(), $repo);
 
         if (!$res['ok']) {
-            Flight::render('customers/form', [
+            render_page('customers/form', 'Nouveau client', [
                 'mode' => 'create',
                 'customer' => null,
                 'values' => $res['values'],
@@ -134,23 +134,16 @@ class CustomerController
         }
 
         $newId = $repo->create($res['values']);
-        Flight::redirect(BASE_URL . '/customers/' . $newId);
+        flash('success', 'Le client a été créé.');
+        Flight::redirect(base_url('/customers/' . $newId));   // évite le double envoi au rafraîchissement
     }
 
     public static function editForm(string $id): void
     {
-        if (!ctype_digit($id)) {
-            Flight::notFound();
-            return;
-        }
-        $repo = self::repo();
-        $customer = $repo->findActiveById((int)$id);
-        if ($customer === null) {
-            Flight::notFound();
-            return;
-        }
+        $customer = self::findOr404($id);
+        if ($customer === null) return;
 
-        Flight::render('customers/form', [
+        render_page('customers/form', 'Modifier un client', [
             'mode' => 'edit',
             'customer' => $customer,
             'values' => [
@@ -160,28 +153,25 @@ class CustomerController
                 'telephone' => $customer['telephone'],
                 'adresse' => (string)($customer['adresse'] ?? ''),
             ],
-            'errors' => ['nom' => '', 'prenom' => '', 'email' => '', 'telephone' => '', 'adresse' => ''],
+            'errors' => self::emptyErrors(),
         ]);
     }
 
     public static function update(string $id): void
     {
-        if (!ctype_digit($id)) {
-            Flight::notFound();
-            return;
-        }
-        $repo = self::repo();
-        $customer = $repo->findActiveById((int)$id);
-        if ($customer === null) {
-            Flight::notFound();
+        if (!csrf_check()) {
+            render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
             return;
         }
 
-        $data = (array)Flight::request()->data;
-        $res = self::validateCustomer($data, $repo, (int)$id);
+        $customer = self::findOr404($id);
+        if ($customer === null) return;
+
+        $repo = self::repo();
+        $res = self::validateCustomer(Flight::request()->data->getData(), $repo, (int)$id);
 
         if (!$res['ok']) {
-            Flight::render('customers/form', [
+            render_page('customers/form', 'Modifier un client', [
                 'mode' => 'edit',
                 'customer' => $customer,
                 'values' => $res['values'],
@@ -191,42 +181,40 @@ class CustomerController
         }
 
         $repo->update((int)$id, $res['values']);
-        Flight::redirect(BASE_URL . '/customers/' . (int)$id);
+        flash('success', 'Le client a été modifié.');
+        Flight::redirect(base_url('/customers/' . (int)$id));
     }
 
     public static function deleteConfirm(string $id): void
     {
-        if (!ctype_digit($id)) {
-            Flight::notFound();
-            return;
-        }
-        $repo = self::repo();
-        $customer = $repo->findActiveById((int)$id);
-        if ($customer === null) {
-            Flight::notFound();
-            return;
-        }
+        $customer = self::findOr404($id);
+        if ($customer === null) return;
 
-        Flight::render('customers/delete', [
+        render_page('customers/delete', 'Supprimer un client', [
             'customer' => $customer,
-            'hasOrders' => $repo->hasOrders((int)$id),
+            'blocked' => self::repo()->hasActiveOrders((int)$id),
         ]);
     }
 
     public static function destroy(string $id): void
     {
-        if (!ctype_digit($id)) {
-            Flight::notFound();
+        if (!csrf_check()) {
+            render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
             return;
         }
+
+        $customer = self::findOr404($id);
+        if ($customer === null) return;
+
         $repo = self::repo();
-        $customer = $repo->findActiveById((int)$id);
-        if ($customer === null) {
-            Flight::notFound();
+        if ($repo->hasActiveOrders((int)$id)) {
+            flash('danger', 'Suppression impossible : ce client a des commandes en cours.');
+            Flight::redirect(base_url('/customers/' . (int)$id));
             return;
         }
 
         $repo->softDelete((int)$id);
-        Flight::redirect(BASE_URL . '/customers');
+        flash('success', 'Le client a été supprimé.');
+        Flight::redirect(base_url('/customers'));
     }
 }

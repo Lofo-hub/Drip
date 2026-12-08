@@ -1,58 +1,25 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>Client #<?= (int) $customer['id'] ?> — Boutique maillots</title>
-</head>
-<body>
-  <nav aria-label="Fil d'Ariane">
-    <a href="<?= e(base_url('/')) ?>">Accueil</a> &gt;
-    <a href="<?= e(base_url('/customers')) ?>">Clients</a> &gt;
-    <span><?= e($customer['prenom'] . ' ' . $customer['nom']) ?></span>
-  </nav>
+<nav aria-label="Fil d'Ariane">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="<?= e(base_url('/')) ?>">Accueil</a></li>
+    <li class="breadcrumb-item"><a href="<?= e(base_url('/customers')) ?>">Clients</a></li>
+    <li class="breadcrumb-item active">Supprimer</li>
+  </ol>
+</nav>
 
-  <h1><?= e($customer['prenom'] . ' ' . $customer['nom']) ?></h1>
+<h1 class="h3 mb-3">Supprimer un client</h1>
 
-  <p>
-    <a href="<?= e(base_url('/customers/' . (int) $customer['id'] . '/edit')) ?>">Modifier</a> |
-    <a href="<?= e(base_url('/customers/' . (int) $customer['id'] . '/delete')) ?>">Supprimer</a> |
-    <a href="<?= e(base_url('/customers')) ?>">Retour à la liste</a>
-  </p>
-
-  <ul>
-    <li><strong>Téléphone :</strong> <?= e($customer['telephone']) ?></li>
-    <li><strong>E-mail :</strong> <?= e($customer['email'] ?? 'Non renseigné') ?></li>
-    <li><strong>Adresse :</strong> <?= e($customer['adresse'] ?? 'Non renseignée') ?></li>
-    <li><strong>Inscrit le :</strong> <?= e($customer['created_at'] ?? '') ?></li>
-  </ul>
-
-  <h2>Commandes du client (<?= count($orders ?? []) ?>)</h2>
-
-  <?php if (empty($orders)): ?>
-    <p>Aucune commande enregistrée pour ce client.</p>
+<div class="card border-danger"><div class="card-body">
+  <?php if ($blocked): ?>
+    <p><strong>Suppression impossible :</strong>
+       <?= e($customer['prenom'] . ' ' . $customer['nom']) ?> a des commandes en cours (en attente ou payées).</p>
+    <a class="btn btn-secondary" href="<?= e(base_url('/customers/' . (int) $customer['id'])) ?>">Retour à la fiche</a>
   <?php else: ?>
-    <table border="1" cellpadding="6" cellspacing="0">
-      <thead>
-        <tr>
-          <th>Commande #</th>
-          <th>Date</th>
-          <th>Statut</th>
-          <th>Articles</th>
-          <th>Total (Ar)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php foreach ($orders as $order): ?>
-          <tr>
-            <td>#<?= (int) $order['id'] ?></td>
-            <td><?= e($order['created_at']) ?></td>
-            <td><?= e($order['statut']) ?></td>
-            <td><?= (int) $order['total_articles'] ?></td>
-            <td><?= e(number_format((float) $order['total'], 0, ',', ' ')) ?> Ar</td>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
+    <p>Voulez-vous vraiment supprimer <strong><?= e($customer['prenom'] . ' ' . $customer['nom']) ?></strong> ?
+       Le client disparaîtra des listes, mais son historique de commandes sera conservé.</p>
+    <form method="post" action="<?= e(base_url('/customers/' . (int) $customer['id'] . '/delete')) ?>" data-once>
+      <?= csrf_field() ?>
+      <button class="btn btn-danger" type="submit">Oui, supprimer</button>
+      <a class="btn btn-link" href="<?= e(base_url('/customers/' . (int) $customer['id'])) ?>">Annuler</a>
+    </form>
   <?php endif; ?>
-</body>
-</html>
+</div></div>

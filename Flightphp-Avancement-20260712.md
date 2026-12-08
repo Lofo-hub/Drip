@@ -130,10 +130,10 @@ ON DELETE CASCADE uniquement entre orders et order_lines, car les lignes n'ont p
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | 8/12/2026 | … |
-| Pagination | [ ] | 8/12/2026 | … |
-| Détail | [ ] | 8/12/2026 | … |
-| Page 404 pour un identifiant inexistant | [ ] | 8/12/2026 | … |
+| Liste | [x] | 8/12/2026 | 4376 |
+| Pagination | [ ] | 8/12/2026 | 4376 |
+| Détail | [ ] | 8/12/2026 | 4071 |
+| Page 404 pour un identifiant inexistant | [ ] | 8/12/2026 | 4071 |
 | Formulaire de création avec validation côté serveur | [ ] | 8/12/2026 | … |
 | Modification | [ ] | 8/12/2026 | … |
 | Suppression avec confirmation | [ ] | 8/12/2026 | … |
