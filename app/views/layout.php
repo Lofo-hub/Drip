@@ -4,28 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($title ?? 'Drip') ?> — Drip</title>
-  <link rel="stylesheet" href="<?= e(base_url('/css/bootstrap.min.css')) ?>">
+  <meta name="theme-color" content="#050505">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="<?= e(base_url('/css/app.css')) ?>">
+  
 </head>
-<body class="bg-light">
-<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<div class="announce" aria-label="Annonces">
+  <div class="marquee"><div class="marquee-track">
+    <?php for ($i = 0; $i < 2; $i++): ?>
+      <div class="marquee-group" <?= $i ? 'aria-hidden="true"' : '' ?>>
+        <span>Éditions limitées</span><span>Nouvelle saison 2026/2027</span><span>Prix en Ariary</span><span>Clubs · Sélections · Rétro</span><span>Éditions limitées</span><span>Nouvelle saison 2026/2027</span><span>Prix en Ariary</span><span>Clubs · Sélections · Rétro</span>
+      </div>
+    <?php endfor; ?>
+  </div></div>
+</div>
+
+<header class="site-header">
   <div class="container">
-    <a class="navbar-brand" href="<?= e(base_url('/')) ?>">Drip</a>
-    <ul class="navbar-nav me-auto">
-      <li class="nav-item"><a class="nav-link" href="<?= e(base_url('/customers')) ?>">Clients</a></li>
-    </ul>
-  </div>
-</nav>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="<?= e(base_url('/')) ?>">Accueil</a>
+      <a href="<?= e(base_url('/#catalogue')) ?>">Catalogue</a>
+      <a href="<?= e(base_url('/customers')) ?>">Clients</a>
+    </nav>
 
-<main class="container pb-5">
-  <?php foreach (get_flashes() as $f): ?>
-    <div class="alert alert-<?= e($f['type']) ?>" role="alert">
-      <strong><?= $f['type'] === 'success' ? 'Succès :' : 'Erreur :' ?></strong> <?= e($f['message']) ?>
+    <a class="brand" href="<?= e(base_url('/')) ?>" aria-label="Drip, accueil">DRIP</a>
+
+    <div class="site-actions">
+      <?php /* Étape 7 : afficher ici Connexion / Inscription ou le nom + Déconnexion (POST + csrf_field) */ ?>
     </div>
-  <?php endforeach; ?>
+  </div>
+</header>
 
+<?php $flashes = get_flashes(); if ($flashes): ?>
+  <div class="container flash-zone">
+    <?php foreach ($flashes as $f): ?>
+      <div class="alert alert-<?= e($f['type']) ?>" role="alert">
+        <strong><?= $f['type'] === 'success' ? 'Succès :' : 'Erreur :' ?></strong> <?= e($f['message']) ?>
+      </div>
+    <?php endforeach; ?>
+  </div>
+<?php endif; ?>
+
+<?php if (!empty($full)): ?>
   <?= $body ?>
-</main>
+<?php else: ?>
+  <main class="container page">
+    <?= $body ?>
+  </main>
+<?php endif; ?>
 
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>Drip — boutique de maillots</span>
+    <span>Prix en Ariary (Ar)</span>
+  </div>
+  <div class="footer-mark" aria-hidden="true">DRIP DRIP DRIP</div>
+</footer>
+
+<script src="<?= e(base_url('/js/app.js')) ?>" defer></script>
 <script>
   // Évite le double envoi : désactive le bouton pendant l'envoi
   document.querySelectorAll('form[data-once]').forEach(function (f) {
