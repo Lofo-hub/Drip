@@ -175,9 +175,9 @@ Design Futuriste, sombre
 ## Étape 9 : Jalon de fin de séance
 
 - [x] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` expliquant comment installer et lancer le projet
-- [ ] Base SQLite créée par script
-- [ ] Liste des clients affichée depuis la base
+- [x] `README` expliquant comment installer et lancer le projet
+- [x] Base SQLite créée par script
+- [x] Liste des clients affichée depuis la base
 
 **Adresse du dernier commit : …**
 
@@ -189,7 +189,8 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 07/12/2026 | 5h | etape1 a etape4 | etape5 a etape 6 | … |
+| 08/12/2026           | 4h   | etape 5 a etape 8                | Partie 2                 |   |
 
 ---
 
