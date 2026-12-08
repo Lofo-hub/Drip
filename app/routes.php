@@ -8,6 +8,8 @@ require_once __DIR__ . '/services/UserService.php';
 require_once __DIR__ . '/repositories/UserRepository.php';
 require_once __DIR__ . '/repositories/CustomerRepository.php';
 require_once __DIR__ . '/services/Auth.php';
+require_once __DIR__ . '/controllers/ProductController.php';
+require_once __DIR__ . '/repositories/ProductRepository.php';
 
 Flight::route('GET /login',   ['AuthController', 'showLogin']);
 Flight::route('POST /login',  ['AuthController', 'postLogin']);
@@ -33,4 +35,11 @@ Flight::route('GET /customers/@id:[0-9]+/edit', ['CustomerController', 'editForm
 Flight::route('POST /customers/@id:[0-9]+', ['CustomerController', 'update']);
 Flight::route('GET /customers/@id:[0-9]+/delete', ['CustomerController', 'deleteConfirm']);
 Flight::route('POST /customers/@id:[0-9]+/delete', ['CustomerController', 'destroy']);
+
+Flight::route('GET /products',                     ['ProductController', 'index']);
+Flight::route('GET /products/create',              ['ProductController', 'createForm']);
+Flight::route('POST /products',                    ['ProductController', 'store']);
+Flight::route('GET /products/@id:[0-9]+',          ['ProductController', 'show']);
+Flight::route('GET /products/@id:[0-9]+/edit',     ['ProductController', 'editForm']);
+Flight::route('POST /products/@id:[0-9]+',         ['ProductController', 'update']);
 
