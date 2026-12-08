@@ -97,6 +97,14 @@
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
 |---|---|---|
 | Comment stocker un mot de passe en sécurité ? Session ou jeton : quelle différence ?| Hacher avec un algorithme lent et salé (Argon2id ou bcrypt) via password_hash() et password_verify(), jamais en clair ni avec un hachage rapide brut.La session garde l'état côté serveur avec un identifiant opaque (révocation immédiate), tandis que le jeton porte des données signées côté client sans état serveur. | OWASP Password Storage Cheat Sheet (cheatsheetseries.owasp.org) ; PHP Manual (php.net/manual/fr/function.password-hash.php). OWASP Session Management Cheat Sheet (cheatsheetseries.owasp.org) ; IETF RFC 7519 (rfc-editor.org/info/rfc7519) |
+|---|---|---|
+|Authentification et autorisation : quelle différence ? Où vérifier les droits ?|L'authentification vérifie l'identité (« qui êtes-vous ? »), l'autorisation contrôle les droits d'accès (« que pouvez-vous faire ? ») ; les droits se vérifient côté serveur avant chaque action sensible (contrôleur, service ou garde/middleware).|OWASP Authentication Cheat Sheet (cheatsheetseries.owasp.org) ; OWASP Authorization Cheat Sheet (cheatsheetseries.owasp.org)|
+|---|---|---|
+|Que désigne une route ? Comment traiter une adresse inexistante ?|Une route associe une méthode HTTP (GET, POST, etc.) et un chemin d'URL à un gestionnaire (fonction ou contrôleur) ; une adresse inexistante se traite en renvoyant un statut HTTP 404 Not Found avec une page dédiée (ex. Flight::map('notFound', ...)).|Flight PHP Docs ([docs.flightphp.com/learn/routing](https://docs.flightphp.com/learn/routing)) ; MDN HTTP 404 (developer.mozilla.org)|
+|---|---|---|
+|Pagination côté client ou côté serveur ? Comment trier et filtrer sans tout charger ?|La pagination côté serveur (LIMIT / OFFSET ou curseur) évite de transférer de gros volumes ; on trie et filtre en amont via des clauses SQL (WHERE, ORDER BY avec requêtes préparées et index) plutôt que de charger toute la table en mémoire.|SQLite SELECT / Query Planning (sqlite.org/lang_select.html, sqlite.org/queryplanner.html) ; MDN HTTP Pagination (developer.mozilla.org)|
+|---|---|---|
+|En quoi consiste le problème N+1 ? Comment réagir à un identifiant inexistant ?|Le problème N+1 survient quand 1 requête liste N éléments puis déclenche N requêtes supplémentaires (une par élément) au lieu de charger en jointure (JOIN) ou par lot (IN) ; face à un identifiant inexistant, on renvoie HTTP 404 Not Found (ou une redirection/message d'erreur explicite) sans faire planter l'application.|SQLite Query Planning (sqlite.org/queryplanner.html) ; MDN HTTP 404 (developer.mozilla.org) ; OWASP Error Handling Cheat Sheet (cheatsheetseries.owasp.org)|
 
 ---
 
