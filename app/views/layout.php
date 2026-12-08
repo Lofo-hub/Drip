@@ -30,9 +30,10 @@
     <nav class="site-nav" aria-label="Navigation principale">
     <a href="<?= e(base_url('/')) ?>">Accueil</a>
     <a href="<?= e(base_url('/#catalogue')) ?>">Catalogue</a>
-    <?php if (Auth::can(Auth::EMPLOYEE)): ?>
+      <?php if (Auth::can(Auth::EMPLOYEE)): ?>
+        <a href="<?= e(base_url('/products')) ?>">Produits</a>
         <a href="<?= e(base_url('/customers')) ?>">Clients</a>
-    <?php endif; ?>
+      <?php endif; ?>
     </nav>
 
     <a class="brand" href="<?= e(base_url('/')) ?>" aria-label="Drip, accueil">DRIP</a>
