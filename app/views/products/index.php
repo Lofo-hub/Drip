@@ -27,7 +27,7 @@ $link = function (int $p): string {
     <table class="table table-striped table-hover bg-white">
       <thead>
         <tr>
-          <th>Équipe</th><th>Produit</th><th>Saison</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actions</th>
+          <th>Images</th><th>Équipe</th><th>Produit</th><th>Saison</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
