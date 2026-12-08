@@ -26,7 +26,6 @@ Flight::register('db', 'PDO', [
 
 Flight::set('flight.views.path', __DIR__ . '/views');
 
-// Erreur serveur : message neutre pour l'utilisateur, détail dans les logs
 Flight::map('error', function (Throwable $e) {
     error_log((string) $e);
     render_error(500, "Une erreur est survenue. Veuillez réessayer plus tard.");
