@@ -129,6 +129,16 @@ class CustomerRepository
         $st->execute([':id' => $id]);
         return (bool)$st->fetchColumn();
     }
+        public function hasActiveOrders(int $id): bool
+    {
+        $st = $this->pdo->prepare("
+            SELECT 1 FROM orders
+            WHERE customer_id = :id AND statut IN ('en_attente', 'payee')
+            LIMIT 1
+        ");
+        $st->execute([':id' => $id]);
+        return (bool)$st->fetchColumn();
+    }
 
     public function softDelete(int $id): bool
     {

@@ -1,13 +1,12 @@
 <?php
-function e($v){ return htmlspecialchars($v ?? '', ENT_QUOTES, 'UTF-8'); }
-function cls_invalid($errors, $field){ return ($errors[$field] ?? '') !== '' ? 'is-invalid' : ''; }
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <title>Inscription</title>
-  <link rel="stylesheet" href="/flight-mvc-validation-skeleton/public/css/bootstrap.min.css">
+  <link rel="stylesheet" href="<?= e(base_url('/css/bootstrap.min.css')) ?>">
 </head>
 <body class="bg-light">
 <div class="container mt-5">
@@ -21,7 +20,7 @@ function cls_invalid($errors, $field){ return ($errors[$field] ?? '') !== '' ? '
             <div class="alert alert-success">Inscription réussie ✅</div>
           <?php endif; ?>
 
-          <form id="registerForm" method="post" action="/register" novalidate>
+          <form id="registerForm" method="post" action="<?= e(base_url('/register')) ?>" novalidate>
             <div id="formStatus" class="alert d-none"></div>
 
             <div class="mb-3">
@@ -63,7 +62,7 @@ function cls_invalid($errors, $field){ return ($errors[$field] ?? '') !== '' ? '
             <button class="btn btn-primary w-100" type="submit">S'inscrire</button>
           </form>
 
-          <script src="/flight-mvc-validation-skeleton/public/js/validation-ajax.js" defer></script>
+          <script src="<?= e(base_url('/js/validation-ajax.js')) ?>" defer></script>
         </div>
       </div>
     </div>

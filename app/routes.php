@@ -9,8 +9,7 @@ require_once __DIR__ . '/repositories/UserRepository.php';
 require_once __DIR__ . '/repositories/CustomerRepository.php';
 
 Flight::map('notFound', function () {
-    http_response_code(404);
-    Flight::render('errors/404');
+    render_error(404, "La page demandée est introuvable.");
 });
 
 Flight::route('GET /', function () {

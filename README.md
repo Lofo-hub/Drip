@@ -11,12 +11,6 @@
 sqlite3 database/boutique.db < database/schema.sql
 sqlite3 database/boutique.db < database/seed.sql
 php -r '
-$pdo = new PDO("sqlite:" . __DIR__ . "/database/boutique.db");
-$pdo->exec("PRAGMA foreign_keys = ON;");
-foreach (["users", "categories", "products", "customers", "orders", "order_lines"] as $table) {
-    $n = $pdo->query("SELECT COUNT(*) FROM $table")->fetchColumn();
-    echo "$table : $n\n";
-}
-'
+sqlite3 database/boutique.db "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<25) INSERT INTO customers(nom,prenom,email,telephone,adresse) SELECT 'Client'||i,'Test','client'||i||'@mail.com','03412345'||substr('00'||i,-2),'Antananarivo' FROM n;"
 php database/init.php
 >>>>>>> 9323327ff6b0918c249fa345312286cf80fcd452
