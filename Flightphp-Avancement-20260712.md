@@ -131,12 +131,12 @@ ON DELETE CASCADE uniquement entre orders et order_lines, car les lignes n'ont p
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Liste | [x] | 8/12/2026 | 4376 |
-| Pagination | [ ] | 8/12/2026 | 4376 |
-| Détail | [ ] | 8/12/2026 | 4071 |
-| Page 404 pour un identifiant inexistant | [ ] | 8/12/2026 | 4071 |
-| Formulaire de création avec validation côté serveur | [ ] | 8/12/2026 | 4071 |
-| Modification | [ ] | 8/12/2026 | 4376 |
-| Suppression avec confirmation | [ ] | 8/12/2026 | 4071 |
+| Pagination | [x ] | 8/12/2026 | 4376 |
+| Détail | [ x] | 8/12/2026 | 4071 |
+| Page 404 pour un identifiant inexistant | [ x] | 8/12/2026 | 4071 |
+| Formulaire de création avec validation côté serveur | [ x] | 8/12/2026 | 4071 |
+| Modification | [x ] | 8/12/2026 | 4376 |
+| Suppression avec confirmation | [x ] | 8/12/2026 | 4071 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
@@ -148,11 +148,11 @@ ON DELETE CASCADE uniquement entre orders et order_lines, car les lignes n'ont p
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Inscription | [ x] | 08/12/2026 | 4071 |
+| Connexion avec mot de passe haché | [x ] | 08/12/2026 | 4071 |
+| Déconnexion | [x ] | 08/12/2026 | 4376 |
+| Protection des pages selon le rôle | [x ] | 08/12/2026 | 4071 |
+| Contrôle des droits sur chaque route | [ x] | 08/12/2026 | 4376 |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
@@ -162,18 +162,19 @@ ON DELETE CASCADE uniquement entre orders et order_lines, car les lignes n'ont p
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
-- [ ] Messages de succès et d'erreur présents
-- [ ] État « liste vide » présent
-- [ ] Indicateur de chargement ou retour après une action
+- [x] Croquis ou maquettes des écrans principaux ajoutés au dépôt
+- [x] Messages de succès et d'erreur présents
+- [x] État « liste vide » présent
+- [x] Indicateur de chargement ou retour après une action
 
 **Décisions de design prises (couleurs, polices, composants) :** …
+Design Futuriste, sombre 
 
 ---
 
 ## Étape 9 : Jalon de fin de séance
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [x] Dépôt Git propre, avec un historique de commits lisible
 - [ ] `README` expliquant comment installer et lancer le projet
 - [ ] Base SQLite créée par script
 - [ ] Liste des clients affichée depuis la base
