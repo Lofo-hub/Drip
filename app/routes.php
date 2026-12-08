@@ -7,13 +7,18 @@ require_once __DIR__ . '/services/Validator.php';
 require_once __DIR__ . '/services/UserService.php';
 require_once __DIR__ . '/repositories/UserRepository.php';
 require_once __DIR__ . '/repositories/CustomerRepository.php';
+require_once __DIR__ . '/services/Auth.php';
+
+Flight::route('GET /login',   ['AuthController', 'showLogin']);
+Flight::route('POST /login',  ['AuthController', 'postLogin']);
+Flight::route('POST /logout', ['AuthController', 'logout']);
 
 Flight::map('notFound', function () {
     render_error(404, "La page demandée est introuvable.");
 });
 
 Flight::route('GET /', function () {
-    Flight::redirect(BASE_URL . '/customers');
+    Flight::redirect(base_url(Auth::user() ? '/customers' : '/login'));
 });
 
 Flight::route('GET /register', ['AuthController', 'showRegister']);
