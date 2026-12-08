@@ -51,7 +51,7 @@ class AuthController {
     $repo->clearFailures($email, $ip);
     Auth::login($user);
     flash('success', 'Bienvenue, ' . $user['prenom'] . ' !');
-    Flight::redirect(base_url('/customers'));
+    Flight::redirect(base_url('/products'));
   }
 
   public static function logout() {
