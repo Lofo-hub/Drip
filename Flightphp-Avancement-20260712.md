@@ -110,18 +110,19 @@
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Attributs, types, clés et contraintes définis pour chaque entité
+- [x] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [x] Fichier `schema.sql` écrit
+- [x] Fichier `seed.sql` avec des données de démonstration
+- [x] Base SQLite créée à partir des scripts
+- [x] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
+User , customer , categories, products,  orders , orders_lines .  
+ ON DELETE RESTRICT sur les clients et les produits, avec une suppression logique (deleted_at). On ne casse donc jamais l'historique des commandes.
+ON DELETE CASCADE uniquement entre orders et order_lines, car les lignes n'ont pas de sens sans leur commande.
 
-…
-
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :**  Beaucoup de relation
 
 ---
 
@@ -129,13 +130,13 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | … | … |
-| Pagination | [ ] | … | … |
-| Détail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Liste | [ ] | 8/12/2026 | … |
+| Pagination | [ ] | 8/12/2026 | … |
+| Détail | [ ] | 8/12/2026 | … |
+| Page 404 pour un identifiant inexistant | [ ] | 8/12/2026 | … |
+| Formulaire de création avec validation côté serveur | [ ] | 8/12/2026 | … |
+| Modification | [ ] | 8/12/2026 | … |
+| Suppression avec confirmation | [ ] | 8/12/2026 | … |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
