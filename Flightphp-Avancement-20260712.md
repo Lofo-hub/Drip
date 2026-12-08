@@ -96,7 +96,7 @@
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
 |---|---|---|
-| … | … | … |
+| Comment stocker un mot de passe en sécurité ? Session ou jeton : quelle différence ?| Hacher avec un algorithme lent et salé (Argon2id ou bcrypt) via password_hash() et password_verify(), jamais en clair ni avec un hachage rapide brut.La session garde l'état côté serveur avec un identifiant opaque (révocation immédiate), tandis que le jeton porte des données signées côté client sans état serveur. | OWASP Password Storage Cheat Sheet (cheatsheetseries.owasp.org) ; PHP Manual (php.net/manual/fr/function.password-hash.php). OWASP Session Management Cheat Sheet (cheatsheetseries.owasp.org) ; IETF RFC 7519 (rfc-editor.org/info/rfc7519) |
 
 ---
 
