@@ -82,7 +82,6 @@
 
 <script src="<?= e(base_url('/js/app.js')) ?>" defer></script>
 <script>
-  // Évite le double envoi : désactive le bouton pendant l'envoi
   document.querySelectorAll('form[data-once]').forEach(function (f) {
     f.addEventListener('submit', function () {
       var b = f.querySelector('button[type=submit]');
