@@ -76,7 +76,7 @@
 
 - [x] Cahier des charges lu par les deux membres
 - [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [x] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
@@ -134,9 +134,9 @@ ON DELETE CASCADE uniquement entre orders et order_lines, car les lignes n'ont p
 | Pagination | [ ] | 8/12/2026 | 4376 |
 | Détail | [ ] | 8/12/2026 | 4071 |
 | Page 404 pour un identifiant inexistant | [ ] | 8/12/2026 | 4071 |
-| Formulaire de création avec validation côté serveur | [ ] | 8/12/2026 | … |
-| Modification | [ ] | 8/12/2026 | … |
-| Suppression avec confirmation | [ ] | 8/12/2026 | … |
+| Formulaire de création avec validation côté serveur | [ ] | 8/12/2026 | 4071 |
+| Modification | [ ] | 8/12/2026 | 4376 |
+| Suppression avec confirmation | [ ] | 8/12/2026 | 4071 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
