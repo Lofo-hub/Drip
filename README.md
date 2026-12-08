@@ -8,4 +8,8 @@
 - **Base de données :** le fichier `database/boutique.db` est ignoré par Git ; chacun initialise sa base locale à partir de `database/schema.sql` et `php database/init.php --seed`.
 =======
 - **Base de données :** le fichier `database/boutique.db` est ignoré par Git ; chacun initialise sa base locale à partir de  `database/schema.sql` et `database/seed.sql`.
+sqlite3 database/boutique.db < database/schema.sql
+sqlite3 database/boutique.db < database/seed.sql
+
+php database/init.php
 >>>>>>> 9323327ff6b0918c249fa345312286cf80fcd452
