@@ -36,7 +36,8 @@ CREATE TABLE IF NOT EXISTS products (
   saison TEXT NOT NULL,
   prix NUMERIC NOT NULL CHECK (prix >= 0),
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
-  deleted_at DATETIME
+  deleted_at DATETIME,
+  image TEXT
 );
 
 CREATE TABLE IF NOT EXISTS orders (

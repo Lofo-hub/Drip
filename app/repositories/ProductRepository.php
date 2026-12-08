@@ -81,4 +81,10 @@ class ProductRepository
             ':id' => $id,
         ]);
     }
+    
+        public function setImage(int $id, ?string $image): void
+    {
+        $st = $this->pdo->prepare("UPDATE products SET image = :image WHERE id = :id AND deleted_at IS NULL");
+        $st->execute([':image' => $image, ':id' => $id]);
+    }
 }

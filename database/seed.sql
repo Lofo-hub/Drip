@@ -39,3 +39,11 @@ INSERT OR IGNORE INTO order_lines (id, order_id, product_id, taille, quantite, p
   (3, 2, 3, 'XL', 2, 80000),
   (4, 3, 6, 'L', 1, 95000),
   (5, 4, 2, 'M', 1, 82000);
+
+  UPDATE products SET image = 'b5fe7aad2161846ce3bfb30e90fe3523.jpg' WHERE equipe = 'FC Barcelone';
+  UPDATE products SET image = 'cd7b40704e40dc6778f04ce69508e02d.jpg' WHERE equipe = 'Real Madrid';
+  UPDATE products SET image = '5a41ecb0b99fac4fd97d7a0ae5fd8cfe.jpg' WHERE equipe = 'Paris Saint-Germain';
+  UPDATE products SET image = '870e34882bc4dc22e68807baa4fd3881.jpg' WHERE equipe = 'Madagascar';
+  UPDATE products SET image = '9f73d62669a5b1fad93ec2fc2ca88d0d.jpg' WHERE equipe = 'France';
+  UPDATE products SET image = '06ba220bf4e0daac91f5e434875d4ffa.jpg' WHERE equipe = 'Brésil';
+  
