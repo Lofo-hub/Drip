@@ -146,12 +146,21 @@ Le formulaire (méthode GET) place le filtre dans l'adresse (`/orders?statut=del
 | Graphique d'évolution adapté à la donnée | [ x] | 09/12/2026 | 4071 - 4376 |
 | Totaux identiques à ceux des listes | [ x] | 09/12/2026 | 4071 - 43764071 - 4376 |
 
-**Type de graphique choisi et justification :** …
+**Type de graphique choisi et justification :** 
+Le graphique linéaire est choisi pour représenter l’évolution du chiffre d’affaires par jour, car il permet de visualiser facilement les tendances et les baisses des ventes dans le temps. Les jours sans vente sont représentés par 0 afin de conserver la continuité des données. Le graphique SVG intègre des infobulles et un tableau de données accessible.
 
 **Requête SQL principale du tableau de bord (à coller) :**
 
 ```sql
-…
+SELECT date(o.created_at, '+3 hours') AS jour,
+       SUM(o.total) AS ca,
+       COUNT(*) AS nb
+FROM orders o
+JOIN order_statuses s ON s.id = o.status_id
+WHERE s.code IN ('validated', 'delivered')
+  AND o.created_at >= :from_utc AND o.created_at < :to_utc
+GROUP BY jour
+ORDER BY jour;
 ```
 
 ---
