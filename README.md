@@ -19,3 +19,4 @@ php database/init.php
 
 sqlite3 database/boutique.db "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<25) INSERT OR IGNORE INTO customers(nom,prenom,email,telephone,adresse) SELECT 'Client'||i,'Test','client'||i||'@mail.com','03412345'||substr('00'||i,-2),'Antananarivo' FROM n;"
 
+mdp : password

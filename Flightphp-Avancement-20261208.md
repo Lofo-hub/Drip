@@ -70,17 +70,17 @@ prix doit etre superieur a 0
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Tables `Order` et `OrderLine` ajoutées au schéma | [ x] | 08/12/2026 | 4071 - 4376 |
-| Création d'une commande avec plusieurs lignes | [ ] | … | … |
-| Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
-| Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
-| Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
-| Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
-| Annulation d'une commande par le gestionnaire | [ ] | … | … |
+| Création d'une commande avec plusieurs lignes | [x ] | 09/12/2026 | 4071 - 4376 |
+| Prix unitaire copié dans la ligne (`unit_price`) | [ x] | 09/12/2026 | 4071 - 4376 |
+| Total de la commande recalculé à chaque modification des lignes | [ x] | 09/12/2026 | 4071 - 4376 |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ x] | 09/12/2026 | 4071 - 4376 |
+| Liste et détail d'une commande avec le client et les lignes | [ x] | 09/12/2026 | 4071 - 4376 |
+| Un utilisateur ne modifie que ses propres commandes | [ x] | 09/12/2026 | 4071 - 4376 |
+| Annulation d'une commande par le gestionnaire | [ x] | 09/12/2026 | 4071 - 4376 |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
-…
+Total de commande est (Sum (quantite * prix_unitaire) et le prix unitaire est copié via le produit pour ne pas perdre les ancienne prix dans historique. Si les prix changent les anciennes gardent le leurs.
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
 
