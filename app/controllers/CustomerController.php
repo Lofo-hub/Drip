@@ -27,47 +27,29 @@ class CustomerController
         }
         return $customer;
     }
-
     private static function validateCustomer(array $input, CustomerRepository $repo, ?int $ignoreId = null): array
     {
         $values = [
             'nom' => trim((string)($input['nom'] ?? '')),
             'prenom' => trim((string)($input['prenom'] ?? '')),
             'email' => trim((string)($input['email'] ?? '')),
-            'telephone' => trim((string)($input['telephone'] ?? '')),
+            'telephone' => '',
             'adresse' => trim((string)($input['adresse'] ?? '')),
         ];
         $errors = self::emptyErrors();
 
-        if ($values['nom'] === '') {
-            $errors['nom'] = 'Le nom est obligatoire.';
-        } elseif (mb_strlen($values['nom']) > 100) {
-            $errors['nom'] = '100 caractères maximum.';
+        $errors['nom'] = Validator::name($values['nom'], 'Le nom');
+        $errors['prenom'] = Validator::name($values['prenom'], 'Le prénom');
+
+        $errors['email'] = Validator::email($values['email'], false);
+        if ($errors['email'] === '' && $values['email'] !== '' && $repo->emailExists($values['email'], $ignoreId)) {
+            $errors['email'] = 'Cet e-mail est déjà utilisé.';
         }
 
-        if ($values['prenom'] === '') {
-            $errors['prenom'] = 'Le prénom est obligatoire.';
-        } elseif (mb_strlen($values['prenom']) > 100) {
-            $errors['prenom'] = '100 caractères maximum.';
-        }
-
-        if ($values['email'] !== '') {
-            if (!filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
-                $errors['email'] = 'Adresse e-mail invalide.';
-            } elseif ($repo->emailExists($values['email'], $ignoreId)) {
-                $errors['email'] = 'Cet e-mail est déjà utilisé.';
-            }
-        }
-
-        $tel = $values['telephone'];
-        if ($tel === '') {
-            $errors['telephone'] = 'Le téléphone est obligatoire.';
-        } elseif (mb_strlen($tel) < 8 || mb_strlen($tel) > 20 || !preg_match('/^\+?[0-9 ]+$/', $tel)) {
-            $errors['telephone'] = 'Téléphone invalide (8 à 20 caractères : chiffres, espaces, « + » au début).';
-        }
+        [$values['telephone'], $errors['telephone']] = Validator::telephone($input['telephone'] ?? '');
 
         if (mb_strlen($values['adresse']) > 255) {
-            $errors['adresse'] = '255 caractères maximum.';
+            $errors['adresse'] = "L'adresse est trop longue (255 caractères maximum).";
         }
 
         return ['ok' => count(array_filter($errors)) === 0, 'values' => $values, 'errors' => $errors];

@@ -23,22 +23,19 @@ $fields = [
 
 <div class="card"><div class="card-body">
   <form method="post" action="<?= e($actionUrl) ?>" novalidate data-once>
-    <?= csrf_field() ?>
+       <?= csrf_field() ?>
 
-    <?php foreach ($fields as $name => [$label, $type]): ?>
-         <?= csrf_field() ?>
-          <?= form_field('nom', 'Nom', $values, $errors, ['required' => true,
-                'attrs' => ['maxlength' => 100, 'autocomplete' => 'family-name']]) ?>
-          <?= form_field('prenom', 'Prénom', $values, $errors, ['required' => true,
-                'attrs' => ['maxlength' => 100, 'autocomplete' => 'given-name']]) ?>
-          <?= form_field('telephone', 'Téléphone', $values, $errors, ['required' => true, 'type' => 'tel',
-                'hint' => '8 à 15 chiffres, « + » autorisé au début. Les espaces sont ignorés.',
-                'attrs' => ['maxlength' => 20, 'autocomplete' => 'tel']]) ?>
-          <?= form_field('email', 'E-mail', $values, $errors, ['type' => 'email',
-                'attrs' => ['maxlength' => 150, 'autocomplete' => 'email']]) ?>
-          <?= form_field('adresse', 'Adresse', $values, $errors, [
-                'attrs' => ['maxlength' => 255, 'autocomplete' => 'street-address']]) ?>
-    <?php endforeach; ?>
+    <?= form_field('nom', 'Nom', $values, $errors, ['required' => true,
+          'attrs' => ['maxlength' => 100, 'autocomplete' => 'family-name']]) ?>
+    <?= form_field('prenom', 'Prénom', $values, $errors, ['required' => true,
+          'attrs' => ['maxlength' => 100, 'autocomplete' => 'given-name']]) ?>
+    <?= form_field('telephone', 'Téléphone', $values, $errors, ['required' => true, 'type' => 'tel',
+          'hint' => '8 à 15 chiffres, « + » autorisé au début. Les espaces sont ignorés.',
+          'attrs' => ['maxlength' => 20, 'autocomplete' => 'tel']]) ?>
+    <?= form_field('email', 'E-mail', $values, $errors, ['type' => 'email',
+          'attrs' => ['maxlength' => 150, 'autocomplete' => 'email']]) ?>
+    <?= form_field('adresse', 'Adresse', $values, $errors, [
+          'attrs' => ['maxlength' => 255, 'autocomplete' => 'street-address']]) ?>
 
     <button class="btn btn-primary" type="submit"><?= $isEdit ? 'Enregistrer les modifications' : 'Créer le client' ?></button>
     <a class="btn btn-link" href="<?= e(base_url('/customers')) ?>">Annuler</a>
