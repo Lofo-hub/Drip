@@ -227,4 +227,32 @@ class ProductController
         flash('success', 'Le produit a été modifié.');
         Flight::redirect(base_url('/products/' . (int)$id));
     }
+
+    public static function deleteConfirm(string $id): void
+    {
+        if (!Auth::guard(Auth::MANAGER)) return;
+
+        $product = self::findOr404($id);
+        if ($product === null) return;
+
+        render_page('products/delete', 'Supprimer un produit', ['product' => $product]);
+    }
+
+    public static function destroy(string $id): void
+    {
+        if (!Auth::guard(Auth::MANAGER)) return;
+
+        if (!csrf_check()) {
+            render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
+            return;
+        }
+
+        $product = self::findOr404($id);
+        if ($product === null) return;
+
+        // On remplit deleted_at : la ligne reste en base (historique des commandes intact)
+        self::repo()->softDelete((int)$id);
+        flash('success', 'Le produit a été déplacé dans la corbeille.');
+        Flight::redirect(base_url('/products'));
+    }
 }

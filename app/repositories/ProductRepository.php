@@ -144,4 +144,56 @@ class ProductRepository
             ORDER BY equipe, nom
         ")->fetchAll();
     }
+
+
+    // ---------- Étape 5 : suppression logique / définitive ----------
+
+    public function softDelete(int $id): bool
+    {
+        $st = $this->pdo->prepare("UPDATE products SET deleted_at = CURRENT_TIMESTAMP WHERE id = :id AND deleted_at IS NULL");
+        $st->execute([':id' => $id]);
+        return $st->rowCount() === 1;
+    }
+
+    // Produits dans la corbeille (supprimés logiquement), avec indicateur « utilisé dans une commande »
+    public function listDeleted(): array
+    {
+        return $this->pdo->query("
+            SELECT p.*, c.nom AS categorie,
+                   EXISTS(SELECT 1 FROM order_lines l WHERE l.product_id = p.id) AS used_in_orders
+            FROM products p
+            JOIN categories c ON c.id = p.category_id
+            WHERE p.deleted_at IS NOT NULL
+            ORDER BY p.deleted_at DESC
+        ")->fetchAll();
+    }
+
+    public function findDeletedById(int $id): ?array
+    {
+        $st = $this->pdo->prepare("SELECT * FROM products WHERE id = :id AND deleted_at IS NOT NULL");
+        $st->execute([':id' => $id]);
+        return $st->fetch() ?: null;
+    }
+
+    public function restore(int $id): bool
+    {
+        $st = $this->pdo->prepare("UPDATE products SET deleted_at = NULL WHERE id = :id AND deleted_at IS NOT NULL");
+        $st->execute([':id' => $id]);
+        return $st->rowCount() === 1;
+    }
+
+    public function isUsedInOrders(int $id): bool
+    {
+        $st = $this->pdo->prepare("SELECT 1 FROM order_lines WHERE product_id = :id LIMIT 1");
+        $st->execute([':id' => $id]);
+        return (bool)$st->fetchColumn();
+    }
+
+    // Suppression définitive : uniquement une ligne déjà dans la corbeille
+    public function purge(int $id): bool
+    {
+        $st = $this->pdo->prepare("DELETE FROM products WHERE id = :id AND deleted_at IS NOT NULL");
+        $st->execute([':id' => $id]);
+        return $st->rowCount() === 1;
+    }
 }

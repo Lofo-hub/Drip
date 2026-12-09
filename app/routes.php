@@ -14,6 +14,7 @@ require_once __DIR__ . '/services/ImageUploader.php';
 require_once __DIR__ . '/controllers/OrderController.php';
 require_once __DIR__ . '/repositories/OrderRepository.php';
 require_once __DIR__ . '/services/OrderService.php';
+require_once __DIR__ . '/controllers/TrashController.php';
 
 Flight::route('GET /orders',                                         ['OrderController', 'index']);
 Flight::route('GET /orders/create',                                  ['OrderController', 'createForm']);
@@ -54,4 +55,13 @@ Flight::route('POST /products',                    ['ProductController', 'store'
 Flight::route('GET /products/@id:[0-9]+',          ['ProductController', 'show']);
 Flight::route('GET /products/@id:[0-9]+/edit',     ['ProductController', 'editForm']);
 Flight::route('POST /products/@id:[0-9]+',         ['ProductController', 'update']);
+
+Flight::route('GET /products/@id:[0-9]+/delete',  ['ProductController', 'deleteConfirm']);
+Flight::route('POST /products/@id:[0-9]+/delete', ['ProductController', 'destroy']);
+
+Flight::route('GET /trash',                                       ['TrashController', 'index']);
+Flight::route('POST /trash/customers/@id:[0-9]+/restore',         ['TrashController', 'restoreCustomer']);
+Flight::route('POST /trash/customers/@id:[0-9]+/purge',           ['TrashController', 'purgeCustomer']);
+Flight::route('POST /trash/products/@id:[0-9]+/restore',          ['TrashController', 'restoreProduct']);
+Flight::route('POST /trash/products/@id:[0-9]+/purge',            ['TrashController', 'purgeProduct']);
 
