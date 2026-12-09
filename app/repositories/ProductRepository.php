@@ -9,25 +9,74 @@ class ProductRepository
         $this->pdo = $pdo;
     }
 
-    public function countActive(): int
+        // Colonnes triables (liste blanche : jamais de nom de colonne venant de l'URL tel quel)
+    public const SORTS = [
+        'equipe'    => 'p.equipe',
+        'nom'       => 'p.nom',
+        'saison'    => 'p.saison',
+        'categorie' => 'c.nom',
+        'prix'      => 'p.prix',
+        'stock'     => 'p.stock',
+        'id'        => 'p.id',
+    ];
+
+    // WHERE commun au comptage et à la liste : filtres = q, category, stock, saison
+    private function where(array $f): array
     {
-        return (int)$this->pdo->query("SELECT COUNT(*) FROM products WHERE deleted_at IS NULL")->fetchColumn();
+        $w = ['p.deleted_at IS NULL'];
+        $b = [];
+        if (($f['q'] ?? '') !== '') {
+            $w[] = '(p.nom LIKE :q OR p.equipe LIKE :q OR p.saison LIKE :q)';
+            $b[':q'] = '%' . $f['q'] . '%';
+        }
+        if (($f['category'] ?? '') !== '') {
+            $w[] = 'p.category_id = :cat';
+            $b[':cat'] = (int)$f['category'];
+        }
+        if (($f['stock'] ?? '') === 'dispo') {
+            $w[] = 'p.stock > 0';
+        } elseif (($f['stock'] ?? '') === 'rupture') {
+            $w[] = 'p.stock = 0';
+        }
+        if (($f['saison'] ?? '') !== '') {
+            $w[] = 'p.saison = :saison';
+            $b[':saison'] = $f['saison'];
+        }
+        return [' WHERE ' . implode(' AND ', $w), $b];
     }
 
-    public function paginateActive(int $limit, int $offset): array
+    public function countFiltered(array $f): int
     {
+        [$where, $b] = $this->where($f);
+        $st = $this->pdo->prepare("SELECT COUNT(*) FROM products p JOIN categories c ON c.id = p.category_id" . $where);
+        $st->execute($b);
+        return (int)$st->fetchColumn();
+    }
+
+    public function searchPaginated(array $f, string $sort, string $dir, int $limit, int $offset): array
+    {
+        [$where, $b] = $this->where($f);
+        $col = self::SORTS[$sort] ?? 'p.id';
+        $dir = strtoupper($dir) === 'ASC' ? 'ASC' : 'DESC';
         $st = $this->pdo->prepare("
             SELECT p.*, c.nom AS categorie
             FROM products p
             JOIN categories c ON c.id = p.category_id
-            WHERE p.deleted_at IS NULL
-            ORDER BY p.id DESC
+            $where
+            ORDER BY $col $dir, p.id DESC
             LIMIT :lim OFFSET :off
         ");
+        foreach ($b as $k => $v) $st->bindValue($k, $v);
         $st->bindValue(':lim', $limit, PDO::PARAM_INT);
         $st->bindValue(':off', $offset, PDO::PARAM_INT);
         $st->execute();
         return $st->fetchAll();
+    }
+
+    public function saisons(): array
+    {
+        return $this->pdo->query("SELECT DISTINCT saison FROM products WHERE deleted_at IS NULL ORDER BY saison DESC")
+            ->fetchAll(PDO::FETCH_COLUMN);
     }
 
     public function findActiveById(int $id): ?array

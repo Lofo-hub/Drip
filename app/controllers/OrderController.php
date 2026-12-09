@@ -61,20 +61,35 @@ class OrderController
         ]);
     }
 
-    public static function index(): void
+        public static function index(): void
     {
         if (!Auth::guard(Auth::EMPLOYEE)) return;
 
         $user = Auth::user();
-        $scope = self::isManager($user) ? null : (int)$user['id'];  
+        $scope = self::isManager($user) ? null : (int)$user['id'];   // un employé ne voit que ses commandes
 
         $repo = self::orders();
-        $total = $repo->count($scope);
+        $statuses = $repo->statuses();
+        $validCodes = array_column($statuses, 'code');
+
+        $statut = query_str('statut', 20);
+        $filters = [
+            'q'      => query_str('q'),
+            'statut' => in_array($statut, $validCodes, true) ? $statut : '',
+            'from'   => query_date('from'),
+            'to'     => query_date('to'),
+        ];
+        [$sort, $dir] = query_sort(OrderRepository::SORTS, 'id', 'desc');
+
+        $total = $repo->countFiltered($scope, $filters);
         $totalPages = max(1, (int)ceil($total / self::PER_PAGE));
         $page = min(max(1, (int)(Flight::request()->query->page ?? 1)), $totalPages);
+        $orders = $repo->searchPaginated($scope, $filters, $sort, $dir, self::PER_PAGE, ($page - 1) * self::PER_PAGE);
+        $hasFilters = implode('', $filters) !== '';
 
-        $orders = $repo->paginate(self::PER_PAGE, ($page - 1) * self::PER_PAGE, $scope);
-        render_page('orders/index', 'Commandes', compact('orders', 'page', 'totalPages', 'total'));
+        render_page('orders/index', 'Commandes', compact(
+            'orders', 'page', 'totalPages', 'total', 'filters', 'sort', 'dir', 'statuses', 'hasFilters'
+        ));
     }
 
     public static function createForm(): void

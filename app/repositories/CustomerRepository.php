@@ -9,53 +9,54 @@ class CustomerRepository
         $this->pdo = $pdo;
     }
 
-    public function countActive(string $q = ''): int
-    {
-        if ($q !== '') {
-            $sql = "SELECT COUNT(*) FROM customers
-                    WHERE deleted_at IS NULL
-                      AND (nom LIKE :q OR prenom LIKE :q OR email LIKE :q OR telephone LIKE :q)";
-            $st = $this->pdo->prepare($sql);
-            $st->execute([':q' => '%' . $q . '%']);
-            return (int)$st->fetchColumn();
-        }
+        // Colonnes triables (liste blanche)
+    public const SORTS = [
+        'id'         => 'id',
+        'nom'        => 'nom',
+        'prenom'     => 'prenom',
+        'telephone'  => 'telephone',
+        'created_at' => 'created_at',
+    ];
 
-        return (int)$this->pdo->query("SELECT COUNT(*) FROM customers WHERE deleted_at IS NULL")->fetchColumn();
+    private function where(array $f): array
+    {
+        $w = ['deleted_at IS NULL'];
+        $b = [];
+        if (($f['q'] ?? '') !== '') {
+            $w[] = '(nom LIKE :q OR prenom LIKE :q OR email LIKE :q OR telephone LIKE :q)';
+            $b[':q'] = '%' . $f['q'] . '%';
+        }
+        if (($f['from'] ?? '') !== '') {
+            $w[] = 'date(created_at) >= :from';
+            $b[':from'] = $f['from'];
+        }
+        if (($f['to'] ?? '') !== '') {
+            $w[] = 'date(created_at) <= :to';
+            $b[':to'] = $f['to'];
+        }
+        return [' WHERE ' . implode(' AND ', $w), $b];
     }
 
-    public function paginateActive(int $limit, int $offset, string $q = '', string $sort = 'id', string $dir = 'DESC'): array
+    public function countActive(array $f = []): int
     {
-        $allowedSort = [
-            'id' => 'id',
-            'nom' => 'nom',
-            'prenom' => 'prenom',
-            'telephone' => 'telephone',
-            'created_at' => 'created_at',
-        ];
-        $col = $allowedSort[$sort] ?? 'id';
-        $orderDir = strtoupper($dir) === 'ASC' ? 'ASC' : 'DESC';
+        [$where, $b] = $this->where($f);
+        $st = $this->pdo->prepare("SELECT COUNT(*) FROM customers" . $where);
+        $st->execute($b);
+        return (int)$st->fetchColumn();
+    }
 
-        if ($q !== '') {
-            $sql = "SELECT id, nom, prenom, email, telephone, adresse, created_at
-                    FROM customers
-                    WHERE deleted_at IS NULL
-                      AND (nom LIKE :q OR prenom LIKE :q OR email LIKE :q OR telephone LIKE :q)
-                    ORDER BY {$col} {$orderDir}
-                    LIMIT :limit OFFSET :offset";
-            $st = $this->pdo->prepare($sql);
-            $st->bindValue(':q', '%' . $q . '%', PDO::PARAM_STR);
-            $st->bindValue(':limit', $limit, PDO::PARAM_INT);
-            $st->bindValue(':offset', $offset, PDO::PARAM_INT);
-            $st->execute();
-            return $st->fetchAll();
-        }
-
-        $sql = "SELECT id, nom, prenom, email, telephone, adresse, created_at
-                FROM customers
-                WHERE deleted_at IS NULL
-                ORDER BY {$col} {$orderDir}
-                LIMIT :limit OFFSET :offset";
-        $st = $this->pdo->prepare($sql);
+    public function paginateActive(int $limit, int $offset, array $f = [], string $sort = 'id', string $dir = 'desc'): array
+    {
+        [$where, $b] = $this->where($f);
+        $col = self::SORTS[$sort] ?? 'id';
+        $dir = strtoupper($dir) === 'ASC' ? 'ASC' : 'DESC';
+        $st = $this->pdo->prepare("
+            SELECT id, nom, prenom, email, telephone, adresse, created_at
+            FROM customers $where
+            ORDER BY $col $dir, id DESC
+            LIMIT :limit OFFSET :offset
+        ");
+        foreach ($b as $k => $v) $st->bindValue($k, $v);
         $st->bindValue(':limit', $limit, PDO::PARAM_INT);
         $st->bindValue(':offset', $offset, PDO::PARAM_INT);
         $st->execute();

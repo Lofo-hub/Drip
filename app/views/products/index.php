@@ -1,7 +1,9 @@
 <?php
-$link = function (int $p): string {
-    return base_url('/products?page=' . $p);
+$params = $filters + ['sort' => $sort, 'dir' => $dir];
+$link = function (int $p) use ($params): string {
+    return list_url('/products', $params + ['page' => $p]);
 };
+$th = fn(string $col, string $label): string => sort_th('/products', $params, $col, $label);
 ?>
 <nav aria-label="Fil d'Ariane">
   <ol class="breadcrumb">
@@ -17,17 +19,58 @@ $link = function (int $p): string {
   <?php endif; ?>
 </div>
 
+<form class="row g-2 mb-3" method="get" action="<?= e(base_url('/products')) ?>" data-filters>
+  <div class="col-md-6">
+    <input class="form-control" type="search" name="q" data-search value="<?= e($filters['q']) ?>"
+           placeholder="Rechercher (produit, équipe, saison)" aria-label="Rechercher un produit">
+  </div>
+  <div class="col-auto">
+    <select class="form-select" name="category" aria-label="Catégorie">
+      <option value="">Toutes les catégories</option>
+      <?php foreach ($categories as $c): ?>
+        <option value="<?= (int) $c['id'] ?>" <?= $filters['category'] === (string) $c['id'] ? 'selected' : '' ?>><?= e($c['nom']) ?></option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+  <div class="col-auto">
+    <select class="form-select" name="saison" aria-label="Saison">
+      <option value="">Toutes les saisons</option>
+      <?php foreach ($saisons as $s): ?>
+        <option value="<?= e($s) ?>" <?= $filters['saison'] === $s ? 'selected' : '' ?>><?= e($s) ?></option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+  <div class="col-auto">
+    <select class="form-select" name="stock" aria-label="Disponibilité">
+      <option value="">Tout le stock</option>
+      <option value="dispo" <?= $filters['stock'] === 'dispo' ? 'selected' : '' ?>>En stock</option>
+      <option value="rupture" <?= $filters['stock'] === 'rupture' ? 'selected' : '' ?>>Rupture</option>
+    </select>
+  </div>
+  <input type="hidden" name="sort" value="<?= e($sort) ?>">
+  <input type="hidden" name="dir" value="<?= e($dir) ?>">
+  <noscript><div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Filtrer</button></div></noscript>
+  <?php if ($hasFilters): ?>
+    <div class="col-auto"><a class="btn btn-link" href="<?= e(base_url('/products')) ?>">Réinitialiser</a></div>
+  <?php endif; ?>
+</form>
+
 <?php if (empty($products)): ?>
   <div class="alert alert-info">
-    Aucun produit pour l'instant.
-    <?= Auth::can(Auth::MANAGER) ? 'Créez le premier !' : 'Un gestionnaire doit en ajouter.' ?>
+    <?php if ($hasFilters): ?>
+      Aucun produit ne correspond à votre recherche ou à vos filtres.
+      <a href="<?= e(base_url('/products')) ?>">Réinitialiser</a>
+    <?php else: ?>
+      Aucun produit pour l'instant.
+      <?= Auth::can(Auth::MANAGER) ? 'Créez le premier !' : 'Un gestionnaire doit en ajouter.' ?>
+    <?php endif; ?>
   </div>
 <?php else: ?>
   <div class="table-responsive">
     <table class="table table-striped table-hover bg-white">
       <thead>
         <tr>
-          <th>Images</th><th>Équipe</th><th>Produit</th><th>Saison</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actions</th>
+          <th>Images</th><th><?= $th('equipe', 'Équipe') ?></th><th><?= $th('nom', 'Produit') ?></th><th><?= $th('saison', 'Saison') ?></th><th><?= $th('categorie', 'Catégorie') ?></th><th><?= $th('prix', 'Prix') ?></th><th><?= $th('stock', 'Stock') ?></th><th>Actions</th>
         </tr>
       </thead>
       <tbody>

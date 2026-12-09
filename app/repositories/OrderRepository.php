@@ -19,21 +19,64 @@ class OrderRepository
         $this->pdo = $pdo;
     }
 
-    public function count(?int $userId = null): int
+        // Colonnes triables (liste blanche)
+    public const SORTS = [
+        'id'      => 'o.id',
+        'date'    => 'o.created_at',
+        'client'  => 'c.nom',
+        'employe' => 'u.nom',
+        'statut'  => 's.position',
+        'total'   => 'o.total',
+    ];
+
+    // WHERE commun : droits ($userId), recherche q, statut, période du/au
+    private function where(?int $userId, array $f): array
     {
-        $sql = "SELECT COUNT(*) FROM orders o" . ($userId !== null ? " WHERE o.user_id = :uid" : "");
-        $st = $this->pdo->prepare($sql);
-        if ($userId !== null) $st->bindValue(':uid', $userId, PDO::PARAM_INT);
-        $st->execute();
+        $w = ['1=1'];
+        $b = [];
+        if ($userId !== null) {
+            $w[] = 'o.user_id = :uid';
+            $b[':uid'] = $userId;
+        }
+        if (($f['q'] ?? '') !== '') {
+            $w[] = "(CAST(o.id AS TEXT) = :qid OR c.nom LIKE :q OR c.prenom LIKE :q OR (c.prenom || ' ' || c.nom) LIKE :q)";
+            $b[':qid'] = ltrim($f['q'], '#');
+            $b[':q'] = '%' . $f['q'] . '%';
+        }
+        if (($f['statut'] ?? '') !== '') {
+            $w[] = 's.code = :statut';
+            $b[':statut'] = $f['statut'];
+        }
+        if (($f['from'] ?? '') !== '') {
+            $w[] = 'date(o.created_at) >= :from';
+            $b[':from'] = $f['from'];
+        }
+        if (($f['to'] ?? '') !== '') {
+            $w[] = 'date(o.created_at) <= :to';
+            $b[':to'] = $f['to'];
+        }
+        return [' WHERE ' . implode(' AND ', $w), $b];
+    }
+
+    public function countFiltered(?int $userId, array $f): int
+    {
+        [$where, $b] = $this->where($userId, $f);
+        $st = $this->pdo->prepare("
+            SELECT COUNT(*) FROM orders o
+            JOIN order_statuses s ON s.id = o.status_id
+            JOIN customers c ON c.id = o.customer_id
+            JOIN users u ON u.id = o.user_id" . $where);
+        $st->execute($b);
         return (int)$st->fetchColumn();
     }
 
-    public function paginate(int $limit, int $offset, ?int $userId = null): array
+    public function searchPaginated(?int $userId, array $f, string $sort, string $dir, int $limit, int $offset): array
     {
-        $sql = self::SELECT . ($userId !== null ? " WHERE o.user_id = :uid" : "") .
-               " ORDER BY o.id DESC LIMIT :lim OFFSET :off";
-        $st = $this->pdo->prepare($sql);
-        if ($userId !== null) $st->bindValue(':uid', $userId, PDO::PARAM_INT);
+        [$where, $b] = $this->where($userId, $f);
+        $col = self::SORTS[$sort] ?? 'o.id';
+        $dir = strtoupper($dir) === 'ASC' ? 'ASC' : 'DESC';
+        $st = $this->pdo->prepare(self::SELECT . $where . " ORDER BY $col $dir, o.id DESC LIMIT :lim OFFSET :off");
+        foreach ($b as $k => $v) $st->bindValue($k, $v);
         $st->bindValue(':lim', $limit, PDO::PARAM_INT);
         $st->bindValue(':off', $offset, PDO::PARAM_INT);
         $st->execute();

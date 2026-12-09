@@ -71,3 +71,46 @@ function money($amount): string
 {
     return number_format((float)$amount, 0, ',', ' ') . ' Ar';
 }
+
+// Construit une URL en gardant uniquement les paramètres non vides
+function list_url(string $path, array $params): string
+{
+    $params = array_filter($params, fn($v) => $v !== '' && $v !== null);
+    return base_url($path) . ($params ? '?' . http_build_query($params) : '');
+}
+
+// Lit un paramètre GET texte, nettoyé
+function query_str(string $key, int $max = 100): string
+{
+    $v = Flight::request()->query[$key] ?? '';
+    return is_string($v) ? mb_substr(trim($v), 0, $max) : '';
+}
+
+// Lit une date GET au format AAAA-MM-JJ, ou '' si invalide
+function query_date(string $key): string
+{
+    $v = query_str($key, 10);
+    $d = DateTime::createFromFormat('Y-m-d', $v);
+    return ($d && $d->format('Y-m-d') === $v) ? $v : '';
+}
+
+// Lit le tri demandé et le limite à une liste blanche de colonnes
+function query_sort(array $allowed, string $defaultCol, string $defaultDir = 'desc'): array
+{
+    $col = query_str('sort', 30);
+    if (!isset($allowed[$col])) $col = $defaultCol;
+    $dir = strtolower(query_str('dir', 4));
+    if (!in_array($dir, ['asc', 'desc'], true)) $dir = $defaultDir;
+    return [$col, $dir];
+}
+
+// En-tête de colonne cliquable (flèche + inversion du sens), qui garde les autres paramètres
+function sort_th(string $path, array $params, string $col, string $label): string
+{
+    $active = ($params['sort'] ?? '') === $col;
+    $dir = $params['dir'] ?? 'asc';
+    $newDir = ($active && $dir === 'asc') ? 'desc' : 'asc';
+    $arrow = $active ? ($dir === 'asc' ? ' ▲' : ' ▼') : '';
+    $url = list_url($path, array_merge($params, ['sort' => $col, 'dir' => $newDir, 'page' => '']));
+    return '<a href="' . e($url) . '">' . e($label) . $arrow . '</a>';
+}
