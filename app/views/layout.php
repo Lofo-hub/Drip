@@ -34,6 +34,11 @@
         <a href="<?= e(base_url('/products')) ?>">Produits</a>
         <a href="<?= e(base_url('/customers')) ?>">Clients</a>
         <a href="<?= e(base_url('/orders')) ?>">Commandes</a>
+
+                <?php if (Auth::can(Auth::ADMIN)): ?>
+          <a href="<?= e(base_url('/trash')) ?>">Corbeille</a>
+        <?php endif; ?>
+
       <?php endif; ?>
     </nav>
 
@@ -60,6 +65,7 @@
     <?php foreach ($flashes as $f): ?>
       <div class="alert alert-<?= e($f['type']) ?>" role="alert">
         <strong><?= $f['type'] === 'success' ? 'Succès :' : ($f['type'] === 'warning' ? 'Attention :' : 'Erreur :') ?></strong>
+        <?= e($f['message']) ?>
       </div>
     <?php endforeach; ?>
   </div>

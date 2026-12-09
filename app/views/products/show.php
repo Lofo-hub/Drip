@@ -10,7 +10,8 @@
   <div class="card-header d-flex justify-content-between align-items-center">
     <h1 class="h5 mb-0"><?= e($product['equipe'] . ' — ' . $product['nom']) ?></h1>
     <?php if (Auth::can(Auth::MANAGER)): ?>
-      <a class="btn btn-sm btn-outline-primary" href="<?= e(base_url('/products/' . (int) $product['id'] . '/edit')) ?>">Modifier</a>
+            <a class="btn btn-sm btn-outline-primary" href="<?= e(base_url('/products/' . (int) $product['id'] . '/edit')) ?>">Modifier</a>
+      <a class="btn btn-sm btn-outline-danger" href="<?= e(base_url('/products/' . (int) $product['id'] . '/delete')) ?>">Supprimer</a>
     <?php endif; ?>
   </div>
   <div class="card-body">

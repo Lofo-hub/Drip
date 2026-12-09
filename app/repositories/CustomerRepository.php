@@ -177,4 +177,40 @@ class CustomerRepository
             "SELECT id, nom, prenom FROM customers WHERE deleted_at IS NULL ORDER BY nom, prenom"
         )->fetchAll();
     }
+
+
+    // ---------- Étape 5 : corbeille ----------
+
+    public function listDeleted(): array
+    {
+        return $this->pdo->query("
+            SELECT c.id, c.nom, c.prenom, c.email, c.telephone, c.deleted_at,
+                   EXISTS(SELECT 1 FROM orders o WHERE o.customer_id = c.id) AS has_orders
+            FROM customers c
+            WHERE c.deleted_at IS NOT NULL
+            ORDER BY c.deleted_at DESC
+        ")->fetchAll();
+    }
+
+    public function findDeletedById(int $id): ?array
+    {
+        $st = $this->pdo->prepare("SELECT * FROM customers WHERE id = :id AND deleted_at IS NOT NULL");
+        $st->execute([':id' => $id]);
+        return $st->fetch() ?: null;
+    }
+
+    public function restore(int $id): bool
+    {
+        $st = $this->pdo->prepare("UPDATE customers SET deleted_at = NULL WHERE id = :id AND deleted_at IS NOT NULL");
+        $st->execute([':id' => $id]);
+        return $st->rowCount() === 1;
+    }
+
+    // Suppression définitive : uniquement une ligne déjà dans la corbeille
+    public function purge(int $id): bool
+    {
+        $st = $this->pdo->prepare("DELETE FROM customers WHERE id = :id AND deleted_at IS NOT NULL");
+        $st->execute([':id' => $id]);
+        return $st->rowCount() === 1;
+    }
 }
