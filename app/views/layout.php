@@ -82,13 +82,7 @@
 </footer>
 
 <script src="<?= e(base_url('/js/app.js')) ?>" defer></script>
-<script>
-  document.querySelectorAll('form[data-once]').forEach(function (f) {
-    f.addEventListener('submit', function () {
-      var b = f.querySelector('button[type=submit]');
-      if (b) { b.disabled = true; b.textContent = 'Envoi en cours…'; }
-    });
-  });
-</script>
+<script src="<?= e(base_url('/js/forms.js')) ?>" defer></script>
+
 </body>
 </html>

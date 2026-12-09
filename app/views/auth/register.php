@@ -4,7 +4,7 @@
       <div class="card-header text-center"><h1 class="h4 mb-0">Inscription</h1></div>
       <div class="card-body">
 
-        <form id="registerForm" method="post" action="<?= e(base_url('/register')) ?>" novalidate>
+        <form id="registerForm" method="post" action="<?= e(base_url('/register')) ?>" novalidate data-validate-url="<?= e(base_url('/api/validate/register')) ?>">
           <?= csrf_field() ?>
           <div id="formStatus" class="alert d-none"></div>
 
