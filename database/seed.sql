@@ -26,12 +26,11 @@ INSERT OR IGNORE INTO customers (id, nom, prenom, email, telephone, adresse, del
   (3, 'Rakoto', 'Tiana', NULL, '+261 33 77 889 90', 'Ampefiloha, Antananarivo', NULL),
   (4, 'Ravelo', 'Soa', 'soa.ravelo@example.mg', '+261 34 99 001 12', 'Toamasina', '2026-02-01 14:30:00');
 
-
-INSERT OR IGNORE INTO orders (id, customer_id, user_id, statut, total, created_at) VALUES
-  (1, 1, 2, 'livree', 235000, '2026-11-12 09:15:00'),
-  (2, 2, 2, 'payee', 160000, '2026-11-28 15:40:00'),
-  (3, 3, 2, 'en_attente', 95000, '2026-12-05 11:20:00'),
-  (4, 1, 2, 'annulee', 82000, '2026-11-04 16:05:00');
+INSERT OR IGNORE INTO orders (id, customer_id, user_id, status_id, total, created_at) VALUES
+  (1, 1, 2, (SELECT id FROM order_statuses WHERE code = 'delivered'), 235000, '2026-11-12 09:15:00'),
+  (2, 2, 2, (SELECT id FROM order_statuses WHERE code = 'validated'), 160000, '2026-11-28 15:40:00'),
+  (3, 3, 2, (SELECT id FROM order_statuses WHERE code = 'draft'),      95000, '2026-12-05 11:20:00'),
+  (4, 1, 2, (SELECT id FROM order_statuses WHERE code = 'cancelled'),  82000, '2026-11-04 16:05:00');
 
 INSERT OR IGNORE INTO order_lines (id, order_id, product_id, taille, quantite, prix_unitaire) VALUES
   (1, 1, 1, 'L', 2, 85000),

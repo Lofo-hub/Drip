@@ -41,12 +41,24 @@ CREATE TABLE IF NOT EXISTS products (
 );
 
 
+CREATE TABLE IF NOT EXISTS order_statuses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL UNIQUE,
+  label TEXT NOT NULL,
+  position INTEGER NOT NULL UNIQUE
+);
+
+INSERT OR IGNORE INTO order_statuses (code, label, position) VALUES
+  ('draft',     'Brouillon', 1),
+  ('validated', 'Validée',   2),
+  ('delivered', 'Livrée',    3),
+  ('cancelled', 'Annulée',   4);
+
 CREATE TABLE IF NOT EXISTS orders (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
-  statut TEXT NOT NULL DEFAULT 'en_attente'
-    CHECK (statut IN ('en_attente', 'payee', 'livree', 'annulee')),
+  status_id INTEGER NOT NULL REFERENCES order_statuses(id) ON DELETE RESTRICT,
   total NUMERIC NOT NULL DEFAULT 0,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -72,3 +84,4 @@ CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders(customer_id);
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
 CREATE INDEX IF NOT EXISTS idx_lines_order ON order_lines(order_id);
 CREATE INDEX IF NOT EXISTS idx_products_category ON products(category_id);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status_id);
