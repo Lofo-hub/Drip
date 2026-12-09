@@ -46,7 +46,7 @@ img, svg { max-width: 100%; }
 .text-muted { color: var(--muted); }
 .text-center { text-align: center; }
 .w-100 { width: 100%; }
-.d-none { display: none !important; }
+.d-none { display: none !important; }x²
 .d-flex { display: flex; }
 .justify-content-between { justify-content: space-between; }
 .justify-content-center { justify-content: center; }
