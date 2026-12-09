@@ -129,11 +129,14 @@ class CustomerRepository
         $st->execute([':id' => $id]);
         return (bool)$st->fetchColumn();
     }
-        public function hasActiveOrders(int $id): bool
+
+    public function hasActiveOrders(int $id): bool
     {
         $st = $this->pdo->prepare("
-            SELECT 1 FROM orders
-            WHERE customer_id = :id AND statut IN ('en_attente', 'payee')
+            SELECT 1
+            FROM orders o
+            JOIN order_statuses s ON s.id = o.status_id
+            WHERE o.customer_id = :id AND s.code IN ('draft', 'validated')
             LIMIT 1
         ");
         $st->execute([':id' => $id]);
@@ -153,14 +156,15 @@ class CustomerRepository
     public function getOrdersByCustomer(int $customerId): array
     {
         $st = $this->pdo->prepare("
-           SELECT o.id, o.statut, o.total, o.created_at,
-                u.prenom AS user_prenom, u.nom AS user_nom,
-                COALESCE(SUM(ol.quantite), 0) AS total_articles
+            SELECT o.id, s.code AS statut, s.label AS statut_label, o.total, o.created_at,
+                   u.prenom AS user_prenom, u.nom AS user_nom,
+                   COALESCE(SUM(ol.quantite), 0) AS total_articles
             FROM orders o
+            JOIN order_statuses s ON s.id = o.status_id
             JOIN users u ON u.id = o.user_id
             LEFT JOIN order_lines ol ON ol.order_id = o.id
             WHERE o.customer_id = :customer_id
-            GROUP BY o.id, o.statut, o.total, o.created_at, u.prenom, u.nom
+            GROUP BY o.id, s.code, s.label, o.total, o.created_at, u.prenom, u.nom
             ORDER BY o.created_at DESC, o.id DESC
         ");
         $st->execute([':customer_id' => $customerId]);
