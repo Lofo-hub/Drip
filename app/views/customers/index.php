@@ -1,18 +1,9 @@
 <?php
-$q = $q ?? '';
-$sort = $sort ?? 'id';
-$dir = strtolower((string)($dir ?? 'desc'));
-
-$link = function (array $over = []) use ($q, $sort, $dir, $page) {
-    return base_url('/customers?' . http_build_query(array_merge(
-        ['q' => $q, 'sort' => $sort, 'dir' => $dir, 'page' => $page], $over
-    )));
+$params = $filters + ['sort' => $sort, 'dir' => $dir];
+$link = function (array $over = []) use ($params, $page): string {
+    return list_url('/customers', array_merge($params, ['page' => $page], $over));
 };
-$th = function (string $col, string $label) use ($sort, $dir, $link): string {
-    $newDir = ($sort === $col && $dir === 'asc') ? 'desc' : 'asc';
-    $arrow = $sort === $col ? ($dir === 'asc' ? ' ▲' : ' ▼') : '';
-    return '<a href="' . e($link(['sort' => $col, 'dir' => $newDir, 'page' => 1])) . '">' . e($label) . $arrow . '</a>';
-};
+$th = fn(string $col, string $label): string => sort_th('/customers', $params, $col, $label);
 ?>
 <nav aria-label="Fil d'Ariane">
   <ol class="breadcrumb">
@@ -26,22 +17,33 @@ $th = function (string $col, string $label) use ($sort, $dir, $link): string {
   <a class="btn btn-primary" href="<?= e(base_url('/customers/create')) ?>">+ Nouveau client</a>
 </div>
 
-<form class="row g-2 mb-3" method="get" action="<?= e(base_url('/customers')) ?>">
+<form class="row g-2 mb-3" method="get" action="<?= e(base_url('/customers')) ?>" data-filters>
   <div class="col-md-6">
-    <input class="form-control" type="search" name="q" value="<?= e($q) ?>"
-           placeholder="Rechercher (nom, prénom, e-mail, téléphone)">
+    <input class="form-control" type="search" name="q" data-search value="<?= e($filters['q']) ?>"
+           placeholder="Rechercher (nom, prénom, e-mail, téléphone)" aria-label="Rechercher un client">
+  </div>
+  <div class="col-auto">
+    <input class="form-control" type="date" name="from" value="<?= e($filters['from']) ?>" aria-label="Inscrit du">
+  </div>
+  <div class="col-auto">
+    <input class="form-control" type="date" name="to" value="<?= e($filters['to']) ?>" aria-label="Inscrit au">
   </div>
   <input type="hidden" name="sort" value="<?= e($sort) ?>">
   <input type="hidden" name="dir" value="<?= e($dir) ?>">
-  <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Rechercher</button></div>
-  <?php if ($q !== ''): ?>
+  <noscript><div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Filtrer</button></div></noscript>
+  <?php if ($hasFilters): ?>
     <div class="col-auto"><a class="btn btn-link" href="<?= e(base_url('/customers')) ?>">Réinitialiser</a></div>
   <?php endif; ?>
 </form>
 
 <?php if (empty($customers)): ?>
   <div class="alert alert-info">
-    <?= $q !== '' ? 'Aucun client ne correspond à « ' . e($q) . ' ».' : "Aucun client pour l'instant. Créez le premier !" ?>
+    <?php if ($hasFilters): ?>
+      Aucun client ne correspond à votre recherche ou à vos filtres.
+      <a href="<?= e(base_url('/customers')) ?>">Réinitialiser</a>
+    <?php else: ?>
+      Aucun client pour l'instant. Créez le premier !
+    <?php endif; ?>
   </div>
 <?php else: ?>
   <div class="table-responsive">

@@ -1,7 +1,9 @@
 <?php
-$link = function (int $p): string {
-    return base_url('/orders?page=' . $p);
+$params = $filters + ['sort' => $sort, 'dir' => $dir];
+$link = function (int $p) use ($params): string {
+    return list_url('/orders', $params + ['page' => $p]);
 };
+$th = fn(string $col, string $label): string => sort_th('/orders', $params, $col, $label);
 ?>
 <nav aria-label="Fil d'Ariane">
   <ol class="breadcrumb">
@@ -15,13 +17,47 @@ $link = function (int $p): string {
   <a class="btn btn-primary" href="<?= e(base_url('/orders/create')) ?>">+ Nouvelle commande</a>
 </div>
 
+<form class="row g-2 mb-3" method="get" action="<?= e(base_url('/orders')) ?>" data-filters>
+  <div class="col-md-6">
+    <input class="form-control" type="search" name="q" data-search value="<?= e($filters['q']) ?>"
+           placeholder="Rechercher (n° de commande, client)" aria-label="Rechercher une commande">
+  </div>
+  <div class="col-auto">
+    <select class="form-select" name="statut" aria-label="Statut">
+      <option value="">Tous les statuts</option>
+      <?php foreach ($statuses as $st): ?>
+        <option value="<?= e($st['code']) ?>" <?= $filters['statut'] === $st['code'] ? 'selected' : '' ?>><?= e($st['label']) ?></option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+  <div class="col-auto">
+    <input class="form-control" type="date" name="from" value="<?= e($filters['from']) ?>" aria-label="Du">
+  </div>
+  <div class="col-auto">
+    <input class="form-control" type="date" name="to" value="<?= e($filters['to']) ?>" aria-label="Au">
+  </div>
+  <input type="hidden" name="sort" value="<?= e($sort) ?>">
+  <input type="hidden" name="dir" value="<?= e($dir) ?>">
+  <noscript><div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Filtrer</button></div></noscript>
+  <?php if ($hasFilters): ?>
+    <div class="col-auto"><a class="btn btn-link" href="<?= e(base_url('/orders')) ?>">Réinitialiser</a></div>
+  <?php endif; ?>
+</form>
+
 <?php if (empty($orders)): ?>
-  <div class="alert alert-info">Aucune commande pour l'instant. Cliquez sur « Nouvelle commande » pour commencer.</div>
+  <div class="alert alert-info">
+    <?php if ($hasFilters): ?>
+      Aucune commande ne correspond à votre recherche ou à vos filtres.
+      <a href="<?= e(base_url('/orders')) ?>">Réinitialiser</a>
+    <?php else: ?>
+      Aucune commande pour l'instant. Cliquez sur « Nouvelle commande » pour commencer.
+    <?php endif; ?>
+  </div>
 <?php else: ?>
   <div class="table-responsive">
     <table class="table table-striped table-hover bg-white">
       <thead>
-        <tr><th>N°</th><th>Date</th><th>Client</th><th>Saisie par</th><th>Statut</th><th>Total</th><th>Actions</th></tr>
+        <tr><th><?= $th('id', 'N°') ?></th><th><?= $th('date', 'Date') ?></th><th><?= $th('client', 'Client') ?></th><th><?= $th('employe', 'Saisie par') ?></th><th><?= $th('statut', 'Statut') ?></th><th><?= $th('total', 'Total') ?></th><th>Actions</th></tr>
       </thead>
       <tbody>
         <?php foreach ($orders as $o): ?>

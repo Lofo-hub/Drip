@@ -76,18 +76,34 @@ class ProductController
 
     // ---------- Lecture : tous les employés ----------
 
-    public static function index(): void
+        public static function index(): void
     {
         if (!Auth::guard(Auth::EMPLOYEE)) return;
 
         $repo = self::repo();
-        $total = $repo->countActive();
+
+        // 1) Lecture et nettoyage des paramètres de l'URL
+        $filters = [
+            'q'        => query_str('q'),
+            'category' => ctype_digit(query_str('category', 10)) ? query_str('category', 10) : '',
+            'stock'    => in_array(query_str('stock', 10), ['dispo', 'rupture'], true) ? query_str('stock', 10) : '',
+            'saison'   => query_str('saison', 9),
+        ];
+        [$sort, $dir] = query_sort(ProductRepository::SORTS, 'id', 'desc');
+
+        // 2) Comptage puis page demandée (tri et filtres appliqués en SQL, sur toutes les données)
+        $total = $repo->countFiltered($filters);
         $totalPages = max(1, (int)ceil($total / self::PER_PAGE));
         $page = min(max(1, (int)(Flight::request()->query->page ?? 1)), $totalPages);
+        $products = $repo->searchPaginated($filters, $sort, $dir, self::PER_PAGE, ($page - 1) * self::PER_PAGE);
 
-        $products = $repo->paginateActive(self::PER_PAGE, ($page - 1) * self::PER_PAGE);
+        $categories = $repo->categories();
+        $saisons = $repo->saisons();
+        $hasFilters = implode('', $filters) !== '';
 
-        render_page('products/index', 'Produits', compact('products', 'page', 'totalPages', 'total'));
+        render_page('products/index', 'Produits', compact(
+            'products', 'page', 'totalPages', 'total', 'filters', 'sort', 'dir', 'categories', 'saisons', 'hasFilters'
+        ));
     }
 
     public static function show(string $id): void

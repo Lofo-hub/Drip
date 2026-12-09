@@ -73,24 +73,22 @@ class CustomerController
         return ['ok' => count(array_filter($errors)) === 0, 'values' => $values, 'errors' => $errors];
     }
 
-    public static function index(): void
+        public static function index(): void
     {
         if (!Auth::guard(Auth::EMPLOYEE)) return;
 
-        $req = Flight::request();
-        $q = trim((string)($req->query->q ?? ''));
-        $sort = (string)($req->query->sort ?? 'id');
-        $dir = (string)($req->query->dir ?? 'DESC');
-        $page = max(1, (int)($req->query->page ?? 1));
+        $filters = ['q' => query_str('q'), 'from' => query_date('from'), 'to' => query_date('to')];
+        [$sort, $dir] = query_sort(CustomerRepository::SORTS, 'id', 'desc');
 
         $repo = self::repo();
-        $total = $repo->countActive($q);
+        $total = $repo->countActive($filters);
         $totalPages = max(1, (int)ceil($total / self::PER_PAGE));
-        $page = min($page, $totalPages);
+        $page = min(max(1, (int)(Flight::request()->query->page ?? 1)), $totalPages);
 
-        $customers = $repo->paginateActive(self::PER_PAGE, ($page - 1) * self::PER_PAGE, $q, $sort, $dir);
+        $customers = $repo->paginateActive(self::PER_PAGE, ($page - 1) * self::PER_PAGE, $filters, $sort, $dir);
+        $hasFilters = implode('', $filters) !== '';
 
-        render_page('customers/index', 'Clients', compact('customers', 'q', 'sort', 'dir', 'page', 'totalPages', 'total'));
+        render_page('customers/index', 'Clients', compact('customers', 'filters', 'sort', 'dir', 'page', 'totalPages', 'total', 'hasFilters'));
     }
 
     public static function show(string $id): void
