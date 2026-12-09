@@ -14,6 +14,7 @@
   <h1><?= e($customer['prenom'] . ' ' . $customer['nom']) ?></h1>
 
   <p>
+    <a class="btn btn-sm btn-primary" href="<?= e(base_url('/orders/create?customer_id=' . (int) $customer['id'])) ?>">Nouvelle commande</a>
     <a href="<?= e(base_url('/customers/' . (int) $customer['id'] . '/edit')) ?>">Modifier</a> |
     <?php if (Auth::can(Auth::MANAGER)): ?>
     <a href="<?= e(base_url('/customers/' . (int) $customer['id'] . '/delete')) ?>">Supprimer</a> |
@@ -48,7 +49,7 @@
           <tr>
             <td>#<?= (int) $order['id'] ?></td>
             <td><?= e($order['created_at']) ?></td>
-            <td><?= e($order['statut']) ?></td>
+            <td><?= e($order['statut_label']) ?></td>
             <td><?= (int) $order['total_articles'] ?></td>
             <td><?= e(number_format((float) $order['total'], 0, ',', ' ')) ?> Ar</td>
           </tr>
