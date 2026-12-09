@@ -67,3 +67,7 @@ function product_image_url(?string $name): ?string
 {
     return ($name !== null && $name !== '') ? base_url('/uploads/products/' . rawurlencode($name)) : null;
 }
+function money($amount): string
+{
+    return number_format((float)$amount, 0, ',', ' ') . ' Ar';
+}

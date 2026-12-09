@@ -170,4 +170,10 @@ class CustomerRepository
         $st->execute([':customer_id' => $customerId]);
         return $st->fetchAll();
     }
+    public function listForSelect(): array
+    {
+        return $this->pdo->query(
+            "SELECT id, nom, prenom FROM customers WHERE deleted_at IS NULL ORDER BY nom, prenom"
+        )->fetchAll();
+    }
 }

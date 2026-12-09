@@ -11,6 +11,17 @@ require_once __DIR__ . '/services/Auth.php';
 require_once __DIR__ . '/controllers/ProductController.php';
 require_once __DIR__ . '/repositories/ProductRepository.php';
 require_once __DIR__ . '/services/ImageUploader.php';
+require_once __DIR__ . '/controllers/OrderController.php';
+require_once __DIR__ . '/repositories/OrderRepository.php';
+require_once __DIR__ . '/services/OrderService.php';
+
+Flight::route('GET /orders',                                         ['OrderController', 'index']);
+Flight::route('GET /orders/create',                                  ['OrderController', 'createForm']);
+Flight::route('POST /orders',                                        ['OrderController', 'store']);
+Flight::route('GET /orders/@id:[0-9]+',                              ['OrderController', 'show']);
+Flight::route('POST /orders/@id:[0-9]+/lines',                       ['OrderController', 'addLine']);
+Flight::route('POST /orders/@id:[0-9]+/lines/@lineId:[0-9]+/delete', ['OrderController', 'removeLine']);
+Flight::route('POST /orders/@id:[0-9]+/status',                      ['OrderController', 'status']);
 
 Flight::route('GET /login',   ['AuthController', 'showLogin']);
 Flight::route('POST /login',  ['AuthController', 'postLogin']);
