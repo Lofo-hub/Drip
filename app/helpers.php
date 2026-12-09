@@ -18,7 +18,6 @@ function cls_invalid(array $errors, string $field): string
     return ($errors[$field] ?? '') !== '' ? 'is-invalid' : '';
 }
 
-// Messages flash : affichés une seule fois, après une redirection
 function flash(string $type, string $message): void
 {
     $_SESSION['flash'][] = ['type' => $type, 'message' => $message];
@@ -72,21 +71,18 @@ function money($amount): string
     return number_format((float)$amount, 0, ',', ' ') . ' Ar';
 }
 
-// Construit une URL en gardant uniquement les paramètres non vides
 function list_url(string $path, array $params): string
 {
     $params = array_filter($params, fn($v) => $v !== '' && $v !== null);
     return base_url($path) . ($params ? '?' . http_build_query($params) : '');
 }
 
-// Lit un paramètre GET texte, nettoyé
 function query_str(string $key, int $max = 100): string
 {
     $v = Flight::request()->query[$key] ?? '';
     return is_string($v) ? mb_substr(trim($v), 0, $max) : '';
 }
 
-// Lit une date GET au format AAAA-MM-JJ, ou '' si invalide
 function query_date(string $key): string
 {
     $v = query_str($key, 10);
@@ -94,7 +90,6 @@ function query_date(string $key): string
     return ($d && $d->format('Y-m-d') === $v) ? $v : '';
 }
 
-// Lit le tri demandé et le limite à une liste blanche de colonnes
 function query_sort(array $allowed, string $defaultCol, string $defaultDir = 'desc'): array
 {
     $col = query_str('sort', 30);
@@ -104,7 +99,6 @@ function query_sort(array $allowed, string $defaultCol, string $defaultDir = 'de
     return [$col, $dir];
 }
 
-// En-tête de colonne cliquable (flèche + inversion du sens), qui garde les autres paramètres
 function sort_th(string $path, array $params, string $col, string $label): string
 {
     $active = ($params['sort'] ?? '') === $col;
@@ -113,4 +107,34 @@ function sort_th(string $path, array $params, string $col, string $label): strin
     $arrow = $active ? ($dir === 'asc' ? ' ▲' : ' ▼') : '';
     $url = list_url($path, array_merge($params, ['sort' => $col, 'dir' => $newDir, 'page' => '']));
     return '<a href="' . e($url) . '">' . e($label) . $arrow . '</a>';
+}
+
+function form_field(string $name, string $label, array $values, array $errors, array $opts = []): string
+{
+    $type     = $opts['type'] ?? 'text';
+    $attrs    = $opts['attrs'] ?? [];
+    $hint     = (string)($opts['hint'] ?? '');
+    $required = !empty($opts['required']);
+    $error    = (string)($errors[$name] ?? '');
+
+    $describedBy = [];
+    if ($hint !== '')  $describedBy[] = $name . '-hint';
+    if ($error !== '') $describedBy[] = $name . '-error';
+
+    $html  = '<div class="mb-3">';
+    $html .= '<label for="' . e($name) . '" class="form-label">' . e($label)
+           . ($required ? ' <span aria-hidden="true">*</span>' : '') . '</label>';
+    $html .= '<input type="' . e($type) . '" id="' . e($name) . '" name="' . e($name) . '"'
+           . ' class="form-control ' . ($error !== '' ? 'is-invalid' : '') . '"';
+    if ($type !== 'password') $html .= ' value="' . e((string)($values[$name] ?? '')) . '"';
+    if ($required)            $html .= ' aria-required="true"';
+    if ($error !== '')        $html .= ' aria-invalid="true"';
+    if ($describedBy)         $html .= ' aria-describedby="' . e(implode(' ', $describedBy)) . '"';
+    foreach ($attrs as $k => $v) $html .= ' ' . e((string)$k) . '="' . e((string)$v) . '"';
+    $html .= '>';
+    if ($hint !== '') $html .= '<div class="form-text" id="' . e($name) . '-hint">' . e($hint) . '</div>';
+    $html .= '<div class="invalid-feedback" id="' . e($name) . '-error">' . e($error) . '</div>';
+    $html .= '</div>';
+
+    return $html;
 }
