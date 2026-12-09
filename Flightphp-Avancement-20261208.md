@@ -100,7 +100,8 @@ Total de commande est (Sum (quantite * prix_unitaire) et le prix unitaire est co
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
-…
+Le formulaire (méthode GET) place le filtre dans l'adresse (`/orders?statut=delivered&from=2026-03-01`). Le contrôleur lit ces paramètres, les nettoie (liste blanche pour le statut et les colonnes de tri, date validée) puis les passe au repository. Le repository construit la clause `WHERE` avec des paramètres liés (`:statut`, `:from`), applique `ORDER BY` et `LIMIT/OFFSET` en SQL : le tri et le filtre portent donc sur toutes les données, pas seulement sur la page affichée.
+
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …
 
