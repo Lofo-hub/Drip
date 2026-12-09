@@ -14,7 +14,6 @@ class ProductRepository
         return (int)$this->pdo->query("SELECT COUNT(*) FROM products WHERE deleted_at IS NULL")->fetchColumn();
     }
 
-    // Un seul JOIN : le nom de la catégorie arrive avec chaque produit (pas de N+1)
     public function paginateActive(int $limit, int $offset): array
     {
         $st = $this->pdo->prepare("
