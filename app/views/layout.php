@@ -33,6 +33,7 @@
       <?php if (Auth::can(Auth::EMPLOYEE)): ?>
         <a href="<?= e(base_url('/products')) ?>">Produits</a>
         <a href="<?= e(base_url('/customers')) ?>">Clients</a>
+        <a href="<?= e(base_url('/orders')) ?>">Commandes</a>
       <?php endif; ?>
     </nav>
 

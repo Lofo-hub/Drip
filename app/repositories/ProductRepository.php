@@ -86,4 +86,13 @@ class ProductRepository
         $st = $this->pdo->prepare("UPDATE products SET image = :image WHERE id = :id AND deleted_at IS NULL");
         $st->execute([':image' => $image, ':id' => $id]);
     }
+    public function availableForOrder(): array
+    {
+        return $this->pdo->query("
+            SELECT id, nom, equipe, saison, prix, stock
+            FROM products
+            WHERE deleted_at IS NULL AND stock > 0
+            ORDER BY equipe, nom
+        ")->fetchAll();
+    }
 }
