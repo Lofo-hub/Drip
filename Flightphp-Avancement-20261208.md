@@ -109,11 +109,11 @@ Le formulaire (méthode GET) place le filtre dans l'adresse (`/orders?statut=del
 
 ## Étape 4 : Formulaires complets
 
-- [ ] Message d'erreur affiché près du champ concerné
-- [ ] Saisie conservée après une erreur
-- [ ] Protection contre le double envoi (bouton désactivé ou jeton)
-- [ ] Validation côté serveur au moins aussi stricte que côté client
-- [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
+- [x] Message d'erreur affiché près du champ concerné
+- [x] Saisie conservée après une erreur
+- [x] Protection contre le double envoi (bouton désactivé ou jeton)
+- [x] Validation côté serveur au moins aussi stricte que côté client
+- [x] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 |---|---|---|
@@ -123,11 +123,11 @@ Le formulaire (méthode GET) place le filtre dans l'adresse (`/orders?statut=del
 
 ## Étape 5 : Suppression logique et suppression définitive
 
-- [ ] Champ `deleted_at` présent sur les entités concernées
-- [ ] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
-- [ ] Les listes et les recherches ignorent les lignes supprimées
-- [ ] Suppression définitive réservée à l'administrateur
-- [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
+- [x] Champ `deleted_at` présent sur les entités concernées
+- [x] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
+- [x] Les listes et les recherches ignorent les lignes supprimées
+- [x] Suppression définitive réservée à l'administrateur
+- [x] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
 **Règle choisie pour les données liées et justification :**
 
@@ -139,12 +139,12 @@ Le formulaire (méthode GET) place le filtre dans l'adresse (`/orders?statut=del
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Commandes du jour | [ ] | … | … |
-| Chiffre d'affaires | [ ] | … | … |
-| Commandes en attente | [ ] | … | … |
-| Choix de la période | [ ] | … | … |
-| Graphique d'évolution adapté à la donnée | [ ] | … | … |
-| Totaux identiques à ceux des listes | [ ] | … | … |
+| Commandes du jour | [ x] | 09/12/2026 | 4071 - 4376 |
+| Chiffre d'affaires | [ x] | 09/12/2026 | 4071 - 4376 |
+| Commandes en attente | [ x] | 09/12/2026 | 4071 - 4376 |
+| Choix de la période | [ x] | 09/12/2026 | 4071 - 4376 |
+| Graphique d'évolution adapté à la donnée | [ x] | 09/12/2026 | 4071 - 4376 |
+| Totaux identiques à ceux des listes | [ x] | 09/12/2026 | 4071 - 43764071 - 4376 |
 
 **Type de graphique choisi et justification :** …
 

@@ -408,3 +408,14 @@ button.btn { -webkit-appearance: none; appearance: none; }
 .inline-form { display: inline; margin: 0; }
 .link-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .link-btn:hover { text-decoration: underline; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.kpi-card { border: 1px solid #2a2a2a; padding: 1rem 1.25rem; }
+.kpi-label { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 .5rem; }
+.kpi-value { font-size: 2rem; font-weight: 700; margin: 0; }
+.kpi-note { font-size: .8rem; margin: .25rem 0 0; color: #b5b5b5; }
+
+.chart { width: 100%; height: auto; }
+.chart-grid { stroke: #2a2a2a; stroke-width: 1; }
+.chart-axis { fill: #9a9a9a; font-size: 11px; }
+.chart-line { fill: none; stroke: #fff; stroke-width: 2; }
+.chart-dot { fill: #fff; }

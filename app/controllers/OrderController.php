@@ -63,7 +63,7 @@ class OrderController
 
         public static function index(): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         $user = Auth::user();
         $scope = self::isManager($user) ? null : (int)$user['id'];   // un employé ne voit que ses commandes
@@ -94,7 +94,7 @@ class OrderController
 
     public static function createForm(): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         render_page('orders/create', 'Nouvelle commande', [
             'customers'   => (new CustomerRepository(Flight::db()))->listForSelect(),
@@ -105,7 +105,7 @@ class OrderController
 
     public static function store(): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         if (!csrf_check()) {
             render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
@@ -130,7 +130,7 @@ class OrderController
 
     public static function show(string $id): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         $order = self::loadOrAbort($id);
         if ($order === null) return;
@@ -140,7 +140,7 @@ class OrderController
 
     public static function addLine(string $id): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         if (!csrf_check()) {
             render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
@@ -196,7 +196,7 @@ class OrderController
 
     public static function removeLine(string $id, string $lineId): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         if (!csrf_check()) {
             render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
@@ -224,7 +224,7 @@ class OrderController
 
     public static function status(string $id): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         if (!csrf_check()) {
             render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');

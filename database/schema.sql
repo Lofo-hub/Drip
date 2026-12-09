@@ -85,3 +85,4 @@ CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
 CREATE INDEX IF NOT EXISTS idx_lines_order ON order_lines(order_id);
 CREATE INDEX IF NOT EXISTS idx_products_category ON products(category_id);
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status_id);
+CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at);

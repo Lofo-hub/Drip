@@ -28,15 +28,16 @@
 <header class="site-header">
   <div class="container">
     <nav class="site-nav" aria-label="Navigation principale">
-    <a href="<?= e(base_url('/')) ?>">Accueil</a>
-    <a href="<?= e(base_url('/#catalogue')) ?>">Catalogue</a>
       <?php if (Auth::can(Auth::EMPLOYEE)): ?>
         <a href="<?= e(base_url('/products')) ?>">Produits</a>
-        <a href="<?= e(base_url('/customers')) ?>">Clients</a>
-        <a href="<?= e(base_url('/orders')) ?>">Commandes</a>
-
-                <?php if (Auth::can(Auth::ADMIN)): ?>
+        
+        <?php if (Auth::can(Auth::ADMIN)): ?>
+          <a href="<?= e(base_url('/orders')) ?>">Commandes</a>
+          <a href="<?= e(base_url('/customers')) ?>">Clients</a>
           <a href="<?= e(base_url('/trash')) ?>">Corbeille</a>
+        <?php endif; ?>
+        <?php if (Auth::can(Auth::MANAGER)): ?>
+          <a href="<?= e(base_url('/dashboard')) ?>">Tableau de bord</a>
         <?php endif; ?>
 
       <?php endif; ?>
