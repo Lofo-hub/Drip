@@ -124,7 +124,7 @@ class AuthController {
     if ($res['ok']) {
       $svc->register($res['values'], (string)$input['password']);
       flash('success', 'Compte créé. Vous pouvez maintenant vous connecter.');
-      Flight::redirect(base_url('/login'));
+      Flight::redirect(base_url(in_array($user['role'], Auth::MANAGER, true) ? '/dashboard' : '/customers'));
       return;
     }
 

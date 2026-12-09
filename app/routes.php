@@ -15,6 +15,11 @@ require_once __DIR__ . '/controllers/OrderController.php';
 require_once __DIR__ . '/repositories/OrderRepository.php';
 require_once __DIR__ . '/services/OrderService.php';
 require_once __DIR__ . '/controllers/TrashController.php';
+require_once __DIR__ . '/controllers/DashboardController.php';
+require_once __DIR__ . '/repositories/DashboardRepository.php';
+require_once __DIR__ . '/services/Chart.php';
+
+Flight::route('GET /dashboard', ['DashboardController', 'index']);
 
 Flight::route('GET /orders',                                         ['OrderController', 'index']);
 Flight::route('GET /orders/create',                                  ['OrderController', 'createForm']);
@@ -33,7 +38,9 @@ Flight::map('notFound', function () {
 });
 
 Flight::route('GET /', function () {
-    Flight::redirect(base_url(Auth::user() ? '/customers' : '/login'));
+    $user = Auth::user();
+    $target = $user === null ? '/login' : (Auth::can(Auth::MANAGER) ? '/dashboard' : '/products');
+    Flight::redirect(base_url($target));
 });
 
 Flight::route('GET /register', ['AuthController', 'showRegister']);

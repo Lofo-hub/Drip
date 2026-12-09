@@ -57,7 +57,7 @@ class CustomerController
 
         public static function index(): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         $filters = ['q' => query_str('q'), 'from' => query_date('from'), 'to' => query_date('to')];
         [$sort, $dir] = query_sort(CustomerRepository::SORTS, 'id', 'desc');
@@ -75,7 +75,7 @@ class CustomerController
 
     public static function show(string $id): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         $customer = self::findOr404($id);
         if ($customer === null) return;
@@ -88,7 +88,7 @@ class CustomerController
 
     public static function createForm(): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         render_page('customers/form', 'Nouveau client', [
             'mode' => 'create',
@@ -100,7 +100,7 @@ class CustomerController
 
     public static function store(): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         if (!csrf_check()) {
             render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
@@ -127,7 +127,7 @@ class CustomerController
 
     public static function editForm(string $id): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         $customer = self::findOr404($id);
         if ($customer === null) return;
@@ -148,7 +148,7 @@ class CustomerController
 
     public static function update(string $id): void
     {
-        if (!Auth::guard(Auth::EMPLOYEE)) return;
+        if (!Auth::guard(Auth::ADMIN)) return;
 
         if (!csrf_check()) {
             render_error(403, 'Formulaire expiré ou invalide. Veuillez réessayer.');
