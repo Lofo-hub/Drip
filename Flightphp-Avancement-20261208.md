@@ -92,11 +92,11 @@ Total de commande est (Sum (quantite * prix_unitaire) et le prix unitaire est co
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
-| Recherche textuelle avec délai de déclenchement | [ ] | … | … |
-| Filtres (statut, date, catégorie) | [ ] | … | … |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Tri par colonne sur l'ensemble des données (côté serveur) | [x] | 09/12/2026 | 4376 - 4071 |
+| Recherche textuelle avec délai de déclenchement | [ x] | 09/12/2026 | 4376 - 4071 |
+| Filtres (statut, date, catégorie) | [ x] | 09/12/2026 | 4376 - 4071 |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ x] | 09/12/2026 | 4376 - 4071 |
+| Message clair quand aucun résultat ne correspond | [ x] | 09/12/2026 | 4376 - 4071 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
