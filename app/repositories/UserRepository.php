@@ -49,4 +49,30 @@ class UserRepository {
     $st = $this->pdo->prepare("DELETE FROM login_attempts WHERE email = ? AND ip = ?");
     $st->execute([strtolower((string)$email), (string)$ip]);
   }
+
+  // L'e-mail est-il déjà pris par UN AUTRE compte ? (insensible à la casse)
+  public function emailTakenByOther($email, $userId) {
+    $st = $this->pdo->prepare("SELECT 1 FROM users WHERE lower(email) = lower(?) AND id != ? LIMIT 1");
+    $st->execute([(string)$email, (int)$userId]);
+    return (bool)$st->fetchColumn();
+  }
+
+  // Met à jour UNIQUEMENT ces 4 colonnes. Le rôle n'est jamais dans cette requête.
+  public function updateProfile($id, array $v) {
+    $st = $this->pdo->prepare(
+      "UPDATE users SET nom = ?, prenom = ?, email = ?, telephone = ? WHERE id = ?");
+    return $st->execute([$v['nom'], $v['prenom'], $v['email'], $v['telephone'], (int)$id]);
+  }
+
+  public function findPasswordHash($id) {
+    $st = $this->pdo->prepare("SELECT password_hash FROM users WHERE id = ?");
+    $st->execute([(int)$id]);
+    $h = $st->fetchColumn();
+    return $h === false ? null : (string)$h;
+  }
+
+  public function updatePassword($id, $hash) {
+    $st = $this->pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+    return $st->execute([(string)$hash, (int)$id]);
+  }
 }

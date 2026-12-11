@@ -47,7 +47,7 @@
 
     <div class="site-actions">
     <?php if ($authUser): ?>
-        <span class="user-chip"><?= e($authUser['prenom']) ?> · <?= e($authUser['role']) ?></span>
+        <a class="user-chip" href="<?= e(base_url('/profile')) ?>" title="Mon profil"><?= e($authUser['prenom']) ?> · <?= e($authUser['role']) ?></a>
         <form method="post" action="<?= e(base_url('/logout')) ?>" class="inline-form">
         <?= csrf_field() ?>
         <button type="submit" class="link-btn">Déconnexion</button>
