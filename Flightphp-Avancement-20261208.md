@@ -167,10 +167,10 @@ ORDER BY jour;
 
 ## Étape 7 : Profil et paramètres
 
-- [ ] Modification du nom et de l'e-mail
-- [ ] Changement de mot de passe avec saisie de l'ancien
-- [ ] Aucun champ « rôle » accepté dans une requête de profil
-- [ ] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
+- [x] Modification du nom et de l'e-mail
+- [x] Changement de mot de passe avec saisie de l'ancien
+- [x] Aucun champ « rôle » accepté dans une requête de profil
+- [x] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
 
 **Résultat du test :** …
 
@@ -178,17 +178,17 @@ ORDER BY jour;
 
 ## Étape 8 : Navigation et retours à l'utilisateur
 
-- [ ] Fil d'Ariane sur les écrans de détail et de formulaire
-- [ ] Retour arrière et rafraîchissement sans perte de contexte
-- [ ] Message de succès et d'erreur après chaque action
-- [ ] Indicateur de chargement ou retour visuel après une action
-- [ ] État « liste vide » avec consigne
-- [ ] Aucune trace technique affichée à l'utilisateur
-- [ ] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
+- [x] Fil d'Ariane sur les écrans de détail et de formulaire
+- [x] Retour arrière et rafraîchissement sans perte de contexte
+- [x] Message de succès et d'erreur après chaque action
+- [x] Indicateur de chargement ou retour visuel après une action
+- [x] État « liste vide » avec consigne
+- [x] Aucune trace technique affichée à l'utilisateur
+- [x] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
 
 **Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** …
+ liste des produits, des commandes et des clients (filtres et tri conservés dans l'adresse, la recherche ne crée plus une entrée d'historique par saisie) ; création d'un client, d'un produit et d'une commande (après l'envoi, redirection vers la fiche : rafraîchir ne renvoie pas le formulaire) ; connexion ; profil ; corbeille. Au retour arrière, les boutons « Envoi en cours… » sont réactivés.
 
----
 
 ## Étape 9 : Design finalisé
 

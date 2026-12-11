@@ -59,7 +59,12 @@ function render_page(string $tpl, string $title, array $data = [], bool $full = 
 function render_error(int $code, string $message): void
 {
     http_response_code($code);
+    function render_error(int $code, string $message): void
+{
+    http_response_code($code);
+    Flight::response()->status($code);   // sinon Flight renvoie 200 malgré la page d'erreur
     render_page('errors/error', 'Erreur ' . $code, ['code' => $code, 'message' => $message]);
+}
 }
 
 function product_image_url(?string $name): ?string
