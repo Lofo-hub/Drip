@@ -18,6 +18,7 @@ require_once __DIR__ . '/controllers/TrashController.php';
 require_once __DIR__ . '/controllers/DashboardController.php';
 require_once __DIR__ . '/repositories/DashboardRepository.php';
 require_once __DIR__ . '/services/Chart.php';
+require_once __DIR__ . '/controllers/ProfileController.php';
 
 Flight::route('GET /dashboard', ['DashboardController', 'index']);
 
@@ -72,3 +73,6 @@ Flight::route('POST /trash/customers/@id:[0-9]+/purge',           ['TrashControl
 Flight::route('POST /trash/products/@id:[0-9]+/restore',          ['TrashController', 'restoreProduct']);
 Flight::route('POST /trash/products/@id:[0-9]+/purge',            ['TrashController', 'purgeProduct']);
 
+Flight::route('GET /profile',            ['ProfileController', 'index']);
+Flight::route('POST /profile',           ['ProfileController', 'update']);
+Flight::route('POST /profile/password',  ['ProfileController', 'password']);
