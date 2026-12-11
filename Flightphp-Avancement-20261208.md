@@ -37,15 +37,15 @@
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
 | 1 | Produits et catégories | À faire | 08/12/2026 |
-| 2 | Commandes et lignes de commande | À faire | … |
-| 3 | Tri, recherche et filtres | À faire | … |
-| 4 | Formulaires complets | À faire | … |
-| 5 | Suppression logique et suppression définitive | À faire | … |
-| 6 | Tableau de bord | À faire | … |
-| 7 | Profil et paramètres | À faire | … |
-| 8 | Navigation et retours à l'utilisateur | À faire | … |
-| 9 | Design finalisé | À faire | … |
-| 10 | Jalon final et démonstration | À faire | … |
+| 2 | Commandes et lignes de commande | À faire | 09/12/2026 |
+| 3 | Tri, recherche et filtres | À faire | 09/12/2026 |
+| 4 | Formulaires complets | À faire | 09/12/2026 |
+| 5 | Suppression logique et suppression définitive | À faire | 09/12/2026 |
+| 6 | Tableau de bord | À faire | 09/12/2026 |
+| 7 | Profil et paramètres | À faire | 11/12/2026 |
+| 8 | Navigation et retours à l'utilisateur | À faire | 11/12/2026 |
+| 9 | Design finalisé | À faire | 11/12/2026 |
+| 10 | Jalon final et démonstration | À faire | 11/12/2026 |
 
 ---
 
