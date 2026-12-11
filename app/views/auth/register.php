@@ -1,3 +1,10 @@
+<nav aria-label="Fil d'Ariane">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="<?= e(base_url('/')) ?>">Accueil</a></li>
+    <li class="breadcrumb-item active">Inscription</li>
+  </ol>
+</nav>
+
 <div class="row justify-content-center">
   <div class="col-md-6">
     <div class="card">
